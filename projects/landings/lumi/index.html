@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>lumi. — SKIN STUDIO</title>
+  <meta name="description" content="Камерная студия ухода за лицом. Мягкие ритуалы, персональный подход и пространство, где можно выдохнуть.">
+  <style>
+    :root{--bg:#fcf4ee;--ink:#482b35;--muted:#806069;--accent:#985b65;--on:#fff;--panel:#f4e1da;--line:#e6c9c2}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+    button{cursor:pointer}
+    button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .wrap{width:min(1320px,calc(100% - 112px));margin:auto}
+    header{border-bottom:1px solid var(--line)}
+    .head{height:87px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .logo{font-size:28px;font-weight:900;letter-spacing:-1.8px;line-height:1}
+    .logo small{display:block;font-size:9px;letter-spacing:2px;margin-top:8px;font-weight:700}
+    nav{display:flex;gap:30px;font-size:14px;font-weight:600}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:20px;border:0;border-radius:40px;background:var(--accent);color:var(--on);padding:17px 24px;font-weight:700;font-size:15px;text-align:center}
+    .button:hover{filter:brightness(.92)}
+    .head .button{padding:12px 18px;font-size:13px}
+    .hero{display:grid;grid-template-columns:1fr 1.05fr;gap:60px;align-items:center;padding:46px 0 32px}
+    .hero-copy{padding:15px 0}
+    .kicker{font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase;color:var(--accent)}
+    h1,h2,h3,p{margin:0}
+    h1{font-size:clamp(52px,6.15vw,91px);line-height:.99;letter-spacing:-.055em;margin:23px 0 26px;font-weight:700;white-space:pre-line}
+    h2{font-size:clamp(34px,4.1vw,58px);line-height:1.06;letter-spacing:-.045em}
+    h3{font-size:23px;line-height:1.2;letter-spacing:-.025em}
+    p{color:var(--muted)}
+    .hero p{font-size:19px;max-width:490px;margin-bottom:30px}
+    .hero-note{font-size:12px;margin-top:18px;color:var(--muted)}
+    .visual{position:relative;overflow:hidden;border-radius:48% 48% 12px 12px;min-width:0;box-shadow:0 15px 45px #00000013}
+    .visual svg{width:100%;height:auto;display:block}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:10px}
+    .stats div{padding:20px 10px;text-align:center;font-size:12px;font-weight:700;letter-spacing:1.4px}
+    .stats div+div{border-left:1px solid var(--line)}
+    section.block{padding:76px 0;border-bottom:1px solid var(--line)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:30px}
+    .section-head p{max-width:360px}
+    .section-head .kicker{margin-bottom:12px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:var(--panel);padding:26px;border:1px solid var(--line);border-radius:24px;min-height:218px;display:flex;flex-direction:column;gap:13px}
+    .card .num{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:2px;margin-bottom:18px}
+    .card p{font-size:15px}
+    .card button{align-self:start;border:0;background:none;color:var(--accent);font-size:14px;font-weight:700;padding:0;margin-top:auto}
+    .studio-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+    .studio-note{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:32px}
+    .studio-note .kicker{margin-bottom:12px}
+    .studio-note h2{margin-bottom:16px}
+    .studio-note p{font-size:16px}
+    .studio-pill{display:inline-block;margin-top:22px;padding:8px 14px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--accent)}
+    .feature-list{display:grid;gap:0;border-top:1px solid var(--line)}
+    .feature-item{display:grid;grid-template-columns:56px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line);align-items:start}
+    .feature-dot{width:42px;height:42px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--accent)}
+    .feature-item h3{margin-bottom:8px}
+    .feature-item p{font-size:15px}
+    .calc{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:var(--panel);border-radius:24px;padding:40px}
+    .calc h2{margin:12px 0 18px}
+    .calc form{display:grid;gap:17px}
+    .field{display:grid;gap:7px;font-size:14px;font-weight:700}
+    input:not([type=range]),select,textarea{width:100%;padding:12px 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+    input[type=range]{width:100%;accent-color:var(--accent)}
+    .range-label{display:flex;justify-content:space-between}
+    .total{font-size:40px;line-height:1.2;font-weight:800;letter-spacing:-1px;color:var(--accent)}
+    .small{font-size:12px}
+    .faq{max-width:850px;margin:auto}
+    .faq h2{margin-bottom:25px}
+    details{border-top:1px solid var(--line);padding:18px 0}
+    summary{font-weight:700;cursor:pointer}
+    details p{margin-top:12px}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+    .contact h2{margin:12px 0 15px}
+    .contact form{display:grid;gap:12px}
+    .notice{font-size:13px;min-height:22px}
+    .notice.success{padding:12px;border:1px solid var(--accent);border-radius:12px;color:var(--ink)}
+    footer{padding:28px 0;color:var(--muted);font-size:12px}
+    .foot{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .back-link{color:var(--muted);font-weight:600;transition:color .15s}
+    .back-link:hover{color:var(--ink);text-decoration:underline}
+    .serif h1,.serif h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.055em}
+    @media(max-width:1000px){
+      .wrap{width:calc(100% - 56px)}
+      .hero{gap:30px}
+      nav{gap:14px}
+      .hero p{font-size:17px}
+      .head{height:75px}
+      .studio-split{grid-template-columns:1fr;gap:28px}
+    }
+    @media(max-width:650px){
+      .wrap{width:calc(100% - 36px)}
+      .head{height:65px;gap:10px}
+      .logo{font-size:24px}
+      .logo small{font-size:8px;letter-spacing:1px}
+      .head nav{display:none}
+      .head .button{padding:10px 12px;font-size:12px}
+      .hero{display:flex;flex-direction:column;align-items:stretch;gap:21px;padding:25px 0 20px}
+      .hero-copy{padding:0}
+      .kicker{font-size:10px;letter-spacing:1.4px}
+      h1{font-size:clamp(43px,12vw,58px);margin:16px 0;line-height:1.01}
+      .hero p{font-size:16px;margin-bottom:20px}
+      .button{padding:14px 20px}
+      .hero-note{margin-top:10px;font-size:11px}
+      .visual{border-radius:42% 42% 10px 10px}
+      .stats div{font-size:9px;letter-spacing:.4px;padding:13px 4px}
+      .stats{margin-top:0}
+      section.block{padding:42px 0}
+      .section-head{display:block;margin-bottom:21px}
+      .section-head p{margin-top:10px}
+      .cards{grid-template-columns:1fr;gap:10px}
+      .card{min-height:165px;padding:20px}
+      .card .num{margin-bottom:5px}
+      .studio-note{padding:22px}
+      .feature-item{grid-template-columns:44px 1fr;gap:12px;padding:20px 0}
+      .feature-dot{width:36px;height:36px}
+      .calc,.contact{grid-template-columns:1fr;gap:22px}
+      .calc{padding:22px}
+      .total{font-size:34px}
+      .foot{flex-direction:column;align-items:flex-start;gap:8px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body class="lumi serif">
+  <header>
+    <div class="wrap head">
+      <a class="logo" href="#top">lumi.<small>SKIN STUDIO</small></a>
+      <nav>
+        <a href="#services">Процедуры</a>
+        <a href="#approach">Стандарты</a>
+        <a href="#price">Запись</a>
+      </nav>
+      <a class="button" href="#contact">Записаться на уход ↗</a>
+    </div>
+  </header>
+  <main id="top">
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="kicker">УХОД / ЭСТЕТИКА / ЗАБОТА</div>
+          <h1>Время
+для себя.</h1>
+          <p>Камерная студия ухода за лицом. Мягкие ритуалы, персональный подход и пространство, где можно выдохнуть.</p>
+          <a class="button" href="#price">Выбрать уход <span>↗</span></a>
+          <div class="hero-note">Индивидуальный подбор протокола · без навязывания лишних процедур</div>
+        </div>
+        <div class="visual">
+          <svg viewBox="0 0 660 610" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Иллюстрация косметических средств"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f5ded2"/><stop offset="1" stop-color="#bb7c75"/></linearGradient><linearGradient id="bottle" x2="1" y2=".2"><stop stop-color="#b97671"/><stop offset=".3" stop-color="#f2c1b5"/><stop offset=".66" stop-color="#e9ac9e"/><stop offset="1" stop-color="#9c5453"/></linearGradient><linearGradient id="jar" x2="1" y2="0"><stop stop-color="#e4b7a4"/><stop offset=".5" stop-color="#fff4e4"/><stop offset="1" stop-color="#b78373"/></linearGradient><linearGradient id="gold" x2="1" y2="0"><stop stop-color="#836146"/><stop offset=".4" stop-color="#f8ddae"/><stop offset="1" stop-color="#9d7955"/></linearGradient><filter id="blur"><feGaussianBlur stdDeviation="16"/></filter></defs><rect width="660" height="610" fill="url(#bg)"/><circle cx="345" cy="270" r="226" fill="#f8e4d8" opacity=".5"/><path d="M-20 480Q180 376 680 443V610H-20Z" fill="#d4aaa0"/><ellipse cx="350" cy="532" rx="240" ry="38" fill="#7c4446" opacity=".25" filter="url(#blur)"/><g transform="rotate(-8 257 310)"><rect x="169" y="169" width="170" height="335" rx="42" fill="url(#bottle)"/><rect x="215" y="122" width="78" height="57" rx="9" fill="url(#gold)"/><path d="M231 121V94H301V104H257V121Z" fill="#f5d7b5"/><rect x="192" y="265" width="124" height="151" rx="2" fill="#f6e4d8" opacity=".94"/><text x="254" y="301" text-anchor="middle" font-family="Georgia" font-size="23" fill="#713e42">LUMI</text><text x="254" y="319" text-anchor="middle" font-family="Arial" font-size="8" letter-spacing="2" fill="#713e42">SKIN STUDIO</text><path d="M216 340H292" stroke="#b8827b"/><text x="254" y="366" text-anchor="middle" font-size="10" font-family="Arial" fill="#713e42">SOFT ESSENCE</text><text x="254" y="391" text-anchor="middle" font-size="9" font-family="Arial" fill="#713e42">100 ML</text></g><g transform="rotate(7 445 420)"><rect x="357" y="367" width="178" height="134" rx="27" fill="url(#jar)"/><rect x="350" y="340" width="192" height="49" rx="12" fill="url(#gold)"/><text x="446" y="429" text-anchor="middle" font-family="Georgia" font-size="25" fill="#744b44">LUMI</text><text x="446" y="450" text-anchor="middle" font-family="Arial" font-size="9" letter-spacing="2" fill="#744b44">DAILY CREAM</text></g><g fill="none" stroke="#795f4b" stroke-width="3"><path d="M561 465Q610 350 589 176M575 405Q534 322 524 280M587 364Q637 292 638 230"/></g><g fill="#a8a078"><path d="M589 177Q545 132 558 209Q575 241 589 177M583 276Q621 215 630 254Q628 294 583 276M524 280Q474 250 501 310Q521 326 524 280M638 230Q657 176 670 213Q670 242 638 230"/></g><path d="M36 515Q83 480 119 522T190 512" fill="none" stroke="#f3d5c9" stroke-width="12" stroke-linecap="round"/></svg>
+        </div>
+      </section>
+      <div class="stats">
+        <div>БЕРЕЖНЫЙ УХОД</div>
+        <div>45–75 МИНУТ</div>
+        <div>ПО ПРЕДЗАПИСИ</div>
+      </div>
+      <section class="block" id="services">
+        <div class="section-head">
+          <div>
+            <div class="kicker">01 / РИТУАЛЫ</div>
+            <h2>Процедуры ухода</h2>
+          </div>
+          <p>Выберите подходящий формат и оставьте заявку на консультацию.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="num">/ 01</span>
+            <h3>Деликатный уход</h3>
+            <p>Очищение, увлажнение и комфортный уход. 45 минут.</p>
+            <button type="button" class="pick" data-choice="0">Выбрать ↗</button>
+          </article>
+          <article class="card">
+            <span class="num">/ 02</span>
+            <h3>Ритуал сияния</h3>
+            <p>Комплексный косметический уход. 60 минут.</p>
+            <button type="button" class="pick" data-choice="1">Выбрать ↗</button>
+          </article>
+          <article class="card">
+            <span class="num">/ 03</span>
+            <h3>Глубокое расслабление</h3>
+            <p>Уход за лицом и расслабляющий массаж. 75 минут.</p>
+            <button type="button" class="pick" data-choice="2">Выбрать ↗</button>
+          </article>
+        </div>
+      </section>
+      <section class="block" id="approach">
+        <div class="studio-split">
+          <div class="studio-note">
+            <div class="kicker">02 / ФИЛОСОФИЯ УХОДА</div>
+            <h2>Атмосфера и стандарты студии</h2>
+            <p>Работаем без спешки и конвейера: один кабинет, тихая музыка и внимание к состоянию кожи именно сегодня.</p>
+            <span class="studio-pill">Без агрессивных кислот и травматичных чисток</span>
+          </div>
+          <div class="feature-list">
+            <article class="feature-item">
+              <div class="feature-dot">01</div>
+              <div>
+                <h3>Диагностика кожи</h3>
+                <p>Перед каждым визитом оцениваем уровень увлажнённости, чувствительность и защитный барьер, чтобы адаптировать протокол.</p>
+              </div>
+            </article>
+            <article class="feature-item">
+              <div class="feature-dot">02</div>
+              <div>
+                <h3>Космецевтика без агрессии</h3>
+                <p>Используем мягкие формулы с церамидами, пептидами и энзимами, которые восстанавливают ресурс кожи без периода реабилитации.</p>
+              </div>
+            </article>
+            <article class="feature-item">
+              <div class="feature-dot">03</div>
+              <div>
+                <h3>План домашнего ухода</h3>
+                <p>После процедуры вы получаете понятную схему утренней и вечерней рутины из 3–4 шагов без лишних баночек.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="block" id="price">
+        <div class="calc">
+          <div>
+            <div class="kicker">03 / СТОИМОСТЬ КУРСА</div>
+            <h2>Выберите свой ритуал</h2>
+            <p>Укажите программу ухода и количество визитов.</p>
+          </div>
+          <form id="calculator">
+            <label class="field">Программа ухода
+              <select id="plan">
+                <option value="1900">Деликатный уход</option>
+                <option value="2900">Ритуал сияния</option>
+                <option value="3900">Расслабление</option>
+              </select>
+            </label>
+            <label class="field">
+              <span class="range-label">Количество визитов <output id="quantity">1 пос.</output></span>
+              <input id="range" type="range" min="1" max="5" step="1" value="1">
+            </label>
+            <div>
+              <p class="small">Итого за курс</p>
+              <div class="total" id="total" aria-live="polite"></div>
+            </div>
+            <button class="button" type="button" id="choose">Забронировать визит ↗</button>
+          </form>
+        </div>
+      </section>
+      <section class="block">
+        <div class="faq">
+          <div class="kicker">04 / ПЕРЕД ВИЗИТОМ</div>
+          <h2>Что важно знать</h2>
+          <details>
+            <summary>Можно ли прийти впервые без подготовки?</summary>
+            <p>Да, мы начнём с короткой беседы и диагностики, чтобы подобрать безопасный уход на первый визит.</p>
+          </details>
+          <details>
+            <summary>Сколько длится сеанс?</summary>
+            <p>В зависимости от выбранного ритуала — от 45 до 75 минут вместе с финальным уходом.</p>
+          </details>
+          <details>
+            <summary>Будет ли покраснение после процедуры?</summary>
+            <p>Нет, наши программы рассчитаны на комфорт и восстановление — после визита можно сразу идти по делам.</p>
+          </details>
+        </div>
+      </section>
+      <section class="block contact" id="contact">
+        <div>
+          <div class="kicker">05 / ЗАПИСЬ</div>
+          <h2>Запишитесь на уход</h2>
+          <p>Оставьте контакт и укажите удобное время визита.</p>
+        </div>
+        <form id="request">
+          <label class="field">Как вас зовут<input name="name" required placeholder="Имя для записи" autocomplete="name"></label>
+          <label class="field">Почта для подтверждения<input name="email" type="email" required placeholder="hello@lumi-skin.ru" autocomplete="email"></label>
+          <label class="field">Пожелания по времени и уходу<textarea name="comment" id="comment" rows="3" placeholder="Удобный день недели или особенности кожи"></textarea></label>
+          <button class="button" type="submit">Записаться на ритуал ↗</button>
+          <p class="small">Локальный предпросмотр формы: персональные данные не сохраняются.</p>
+          <p class="notice" id="status" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <b>lumi. / SKIN STUDIO</b>
+      <span>Концепт сайта камерной студии ухода</span>
+      <a class="back-link" href="../../../index.html">← Портфолио</a>
+    </div>
+  </footer>
+  <script>
+    const plan=document.querySelector('#plan'),range=document.querySelector('#range'),quantity=document.querySelector('#quantity'),total=document.querySelector('#total');
+    function update(){
+      quantity.textContent=range.value+' пос.';
+      total.textContent=(Number(plan.value)*Number(range.value)).toLocaleString('ru-RU')+' ₽';
+    }
+    plan.addEventListener('change',update);
+    range.addEventListener('input',update);
+    update();
+    document.querySelectorAll('.pick').forEach(b=>b.addEventListener('click',()=>{
+      plan.selectedIndex=Number(b.dataset.choice);
+      update();
+      document.querySelector('#price').scrollIntoView({behavior:'smooth'});
+    }));
+    document.querySelector('#choose').addEventListener('click',()=>{
+      document.querySelector('#comment').value='Интересует: '+plan.options[plan.selectedIndex].text+'; '+quantity.textContent+'; ориентир '+total.textContent;
+      document.querySelector('#contact').scrollIntoView({behavior:'smooth'});
+    });
+    document.querySelector('#request').addEventListener('submit',e=>{
+      e.preventDefault();
+      const s=document.querySelector('#status');
+      s.textContent='Заявка проверена. В боевом режиме администратор подтвердит время визита.';
+      s.classList.add('success');
+    });
+  </script>
+</body>
+</html>
