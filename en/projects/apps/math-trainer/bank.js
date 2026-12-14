@@ -238,11 +238,11 @@ export const TASKS=[
     "id": "2023-3",
     "year": 2023,
     "no": 3,
-    "title": "Compound growth limit",
+    "title": "A nested exponential limit",
     "topic": "Limits",
     "level": "Advanced",
     "minutes": 25,
-    "statement": "<p>Evaluate lim[x→∞] (1+2/x)^(x/2+3).</p>",
+    "statement": "<p>For x&gt;0, define g(x)=lim[r→0](((x+2)^(r+1)−x^(r+1))/2)^(1/r). Determine lim[x→∞] g(x)/x.</p>",
     "answer": {
       "kind": "number",
       "target": "e",
@@ -251,28 +251,32 @@ export const TASKS=[
     "hints": [
       {
         "title": "Step 1",
-        "body": "Let n=x/2."
+        "body": "Take a logarithm. At r=0 the expression inside the outer power is 1."
       },
       {
         "title": "Step 2",
-        "body": "Write the expression as (1+1/n)^n · (1+1/n)^3."
+        "body": "Differentiate the numerator of the logarithmic quotient with respect to r at zero."
       },
       {
         "title": "Step 3",
-        "body": "Use the standard exponential limit."
+        "body": "Obtain ln g(x)=((x+2)ln(x+2)−x ln x)/2. Subtract ln x."
+      },
+      {
+        "title": "Step 4",
+        "body": "Simplify to ((x+2)/2) ln(1+2/x) and apply ln(1+t)/t→1."
       }
     ],
-    "solution": "<p>The first factor approaches e and the second approaches 1, so the limit is e.</p>"
+    "solution": "<p>L’Hôpital’s rule gives ln g(x)=((x+2)ln(x+2)−x ln x)/2. Therefore ln(g(x)/x)=((x+2)/2)ln(1+2/x)→1 as x→∞. Exponentiating gives e.</p>"
   },
   {
     "id": "2022-2",
     "year": 2022,
     "no": 2,
-    "title": "A triangular Gram matrix",
+    "title": "The divisor Gram matrix",
     "topic": "Linear algebra",
     "level": "Intermediate",
     "minutes": 20,
-    "statement": "<p>Let B be a 50 × 50 lower triangular matrix with diagonal entries 1 and arbitrary real entries below the diagonal. Find det(BBᵀ).</p>",
+    "statement": "<p>Define a square matrix A of order 50. Its entry Aᵢⱼ counts the positive integers d which divide both i and j. Compute det A.</p>",
     "answer": {
       "kind": "number",
       "target": "1",
@@ -281,28 +285,32 @@ export const TASKS=[
     "hints": [
       {
         "title": "Step 1",
-        "body": "Use the determinant of a product."
+        "body": "Introduce a matrix B whose (i,d) entry is 1 when d divides i, and 0 otherwise."
       },
       {
         "title": "Step 2",
-        "body": "The determinant of a triangular matrix is the product of its diagonal entries."
+        "body": "Interpret the dot product of rows i and j of B."
       },
       {
         "title": "Step 3",
-        "body": "Transposition preserves determinant."
+        "body": "Determine whether B is triangular, and examine its diagonal."
+      },
+      {
+        "title": "Step 4",
+        "body": "Apply multiplicativity of determinants and invariance under transposition."
       }
     ],
-    "solution": "<p>det(BBᵀ)=det(B)²=1.</p>"
+    "solution": "<p>A=BBᵀ because the dot product counts the common divisors. Since d divides i only if d≤i, B is lower triangular with diagonal 1. Therefore det A=(det B)²=1.</p>"
   },
   {
     "id": "2022-3",
     "year": 2022,
     "no": 3,
-    "title": "An exponential integral",
+    "title": "Radial integral in four dimensions",
     "topic": "Calculus",
     "level": "Advanced",
     "minutes": 30,
-    "statement": "<p>Evaluate π²∫₀¹ sinh(t) dt. Express your result exactly.</p>",
+    "statement": "<p>Evaluate the integral of exp(x²+y²−z²−w²) over the unit ball x²+y²+z²+w²≤1 in four-dimensional Euclidean space.</p>",
     "answer": {
       "kind": "number",
       "target": "pi^2*(cosh(1)-1)",
@@ -311,18 +319,22 @@ export const TASKS=[
     "hints": [
       {
         "title": "Step 1",
-        "body": "Recall sinh(t)=(eᵗ−e⁻ᵗ)/2."
+        "body": "Use polar coordinates separately in the (x,y) and (z,w) planes. Each contributes an angular factor 2π and a radial Jacobian."
       },
       {
         "title": "Step 2",
-        "body": "Its antiderivative is cosh(t)."
+        "body": "Set u=x²+y² and v=z²+w². Then the domain becomes u≥0, v≥0, u+v≤1. The factor from the two angular integrations and substitutions is π²."
       },
       {
         "title": "Step 3",
-        "body": "Evaluate at 1 and 0."
+        "body": "Integrate e^(u−v) first over v from 0 to 1−u."
+      },
+      {
+        "title": "Step 4",
+        "body": "Simplify the resulting integral over u and use cosh(1)=(e+e⁻¹)/2."
       }
     ],
-    "solution": "<p>π²[cosh(t)]₀¹=π²(cosh(1)−1).</p>"
+    "solution": "<p>I=π²∫₀¹∫₀^(1−u) e^(u−v) dv du = π²∫₀¹(e^u−e^(2u−1))du = π²[(e−1)−(e−e⁻¹)/2]=π²(cosh(1)−1).</p>"
   },
   {
     "id": "2021-2",
@@ -358,11 +370,11 @@ export const TASKS=[
     "id": "2021-9",
     "year": 2021,
     "no": 9,
-    "title": "Affine solutions with parameters",
+    "title": "Parameterized function equation",
     "topic": "Functional equations",
     "level": "Advanced",
     "minutes": 35,
-    "statement": "<p>Find all affine functions f(x)=ax+b with rational coefficients satisfying a²=1 and b=r+a·s, where r and s are fixed rational parameters. Enter both functions.</p>",
+    "statement": "<p>Let r and s be fixed rational numbers. Find all maps f: ℚ→ℚ such that f(x+f(y))=f(x+r)+y+s for every rational x and y. Express both solutions using r and s.</p>",
     "answer": {
       "kind": "expressions",
       "values": [
@@ -377,18 +389,26 @@ export const TASKS=[
     "hints": [
       {
         "title": "Step 1",
-        "body": "Solve a²=1."
+        "body": "Put c=f(0). Substitute y=0 and compare with the original equation."
       },
       {
         "title": "Step 2",
-        "body": "If a=1, b=r+s."
+        "body": "Shift x and define h(x)=f(x)−c to obtain h(x+h(y))=h(x)+y."
       },
       {
         "title": "Step 3",
-        "body": "If a=−1, b=r−s."
+        "body": "Set x=0 to obtain h(h(y))=y; then substitute h(y) for y in the equation."
+      },
+      {
+        "title": "Step 4",
+        "body": "The resulting function is additive on the rationals, so h(x)=ax. The involution forces a²=1."
+      },
+      {
+        "title": "Step 5",
+        "body": "Substitute f(x)=ax+c in the initial equation to determine c."
       }
     ],
-    "solution": "<p>Using the explicit constraints gives f(x)=x+r+s or f(x)=−x+r−s.</p>"
+    "solution": "<p>The y=0 substitution yields f(x+c)=f(x+r)+s. A shift gives h(x+h(y))=h(x)+y. Hence h(h(y))=y and h(x+y)=h(x)+h(y). On ℚ every additive h is ax, so a²=1. Substitution gives ac=ar+s, thus c=r+a·s. The two solutions are f(x)=x+r+s and f(x)=−x+r−s. Both satisfy the equation.</p>"
   },
   {
     "id": "2020-1",
