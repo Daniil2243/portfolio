@@ -1,0 +1,47 @@
+[
+  {
+    "label": "Catalog",
+    "pass": false,
+    "error": "Error: locator.innerText: Error: strict mode violation: locator('main') resolved to 2 elements:\n    1) <main id=\"main\">…</main> aka locator('#main').first()\n    2) <main id=\"main\" role=\"main\" class=\"site-main\">…</main> aka getByText('Home / Shop Shop Search')\n\nCall log:\n\u001b[2m  - waiting for locator('"
+  },
+  {
+    "debug": "post click",
+    "body": "Skip toolbar\nAbout WordPress\nNorthfield Supply\nLive\nCustomize\n0\n0 Comments in moderation\nNew\nEdit product\nadmin\nSearch\nSkip to content\nNORTHFIELD SUPPLY\nHome\nAbout\nContact\nShop\nCart\nCheckout\nMy account\nHome / Home / Ceramic mug\n“Ceramic mug” has been added to your cart.\nView cart\nCeramic mug\n\n$22.00\n\n21 in stock\n\nCeramic mug quantity\nAdd to cart\nSKU: NF-7 Category: Home\nDescription\nDescription\n\nIl",
+    "url": "http://127.0.0.1:9402/product/ceramic-mug/"
+  },
+  {
+    "label": "Simple product add to cart",
+    "pass": true,
+    "detail": "Cart\nRemove item\n\t\nThumbnail image\n\tProduct\tPrice\tQuantity\tSubtotal\n\n×\n\t\tCeramic mug\t$22.00\t\nCeramic mug quantity\n\t$22.00\n\nCoupon:\nApply coupon\nUpdate cart\nCart totals\nSubtotal\t$22.00\nShipment\t\nDemo ground shipping: $6.00\n\nShipping to WA.\n\nChange address\n\nIllustrative WA tax\t$2.38\nTotal\t$30.38\nProce"
+  },
+  {
+    "debug": "variation",
+    "id": "65",
+    "raw": "[{\"attributes\":{\"attribute_color\":\"Sand\"},\"availability_html\":\"<p class=\\\"stock in-stock\\\">12 in stock<\\/p>\\n\",\"backorders_allowed\":false,\"dimensions\":{\"length\":\"\",\"width\":\"\",\"height\":\"\"},\"dimensions_html\":\"N\\/A\",\"display_price\":24,\"display_regular_price\":24,\"gallery_image_ids\":[],\"gallery_images_html\":\"\",\"image\":{\"title\":\"Canvas organizer \\u2014 original concept illustration\",\"caption\":\"\",\"url\":\"http:\\/\\/127.0.0.1:9402\\/wp-content\\/uploads\\/2026\\/12\\/canvas-organizer.webp\",\"alt\":\"Canvas organizer \\u2014 concept illustration\",\"src\":\"http:\\/\\/127.0.0.1:9402\\/wp-content\\/uploads\\/2026\\/12\\/canvas-organizer-600x450.webp\",\"srcset\":\"http:\\/\\/127.0.0.1:9402\\/wp-content\\/uploads\\/2026\\/12\\/canvas-organizer-600x450.webp 600w, http:\\/\\/127.0.0.1:9402\\/wp-content\\/uploads\\/2026\\/12\\/canvas-organizer-300x225.webp 300w, http:\\/\\/127.0.0.1:9402\\/wp-content\\/uploads\\/2026\\/12\\/canvas-organizer-768x576.webp 768w, http:\\/\\/127.0.0.1:9402\\/wp-content\\/uploads\\/2026\\/12\\/canvas-organizer.webp 800w\",\"siz"
+  },
+  {
+    "label": "Variation add to cart",
+    "pass": true,
+    "detail": "Variation present"
+  },
+  {
+    "label": "Change quantity",
+    "pass": true,
+    "detail": "2"
+  },
+  {
+    "label": "Valid and invalid coupon",
+    "pass": false,
+    "error": "Error: Valid coupon missing"
+  },
+  {
+    "label": "Checkout UI and demo order",
+    "pass": false,
+    "error": "Error: Checkout\nHave a coupon? Click here to enter your code\nBilling details\n\nFirst name *\n\nLast name *\n\nCompany name (optional)\n\nCountry / Region *\nSelect a country / region…\nAfghanistan\nÅland Islands\nAlbania\nAlgeria\nAmerican Samoa\nAndorra\nAngola\nAnguilla\nAntarctica\nAntigua and Barbuda\nArgentina\nAr"
+  },
+  {
+    "label": "WooCommerce order table",
+    "pass": false,
+    "error": "Error: page.goto: net::ERR_ABORTED at http://127.0.0.1:9402/wp-admin/admin.php?page=wc-orders\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:9402/wp-admin/admin.php?page=wc-orders\", waiting until \"domcontentloaded\"\u001b[22m\n"
+  }
+]

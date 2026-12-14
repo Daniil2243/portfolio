@@ -1,55 +1,76 @@
-# Портфолио — Даниил Унковский
+# Daniil Unkovskiy — Web Developer Portfolio
 
-Живая версия: https://daniil2243.github.io/portfolio/
+Responsive websites, interactive browser tools, and independent WordPress development concepts. This branch is for review; the Russian portfolio on `main` has not been changed or merged.
 
-## Структура репозитория
+- Russian live portfolio: https://daniil2243.github.io/portfolio/
+- English deployment target (after owner approval): https://daniil2243.github.io/portfolio/en/
+- Author: [Daniil Unkovskiy](https://github.com/Daniil2243) · [Email](mailto:danilunkovskij@gmail.com)
+- [Russian documentation](README.ru.md)
 
-- `index.html` — главная страница портфолио (10 проектов, Open Graph превью, контакты)
-- `assets/` — оптимизированные обложки проектов (1280×860)
-- `projects/landings/` — лендинги и страницы запуска онлайн-продуктов:
-  - `video-lesson/` — страница онлайн-урока + PDF-гайда с выбором оплаты (РФ / весь мир) и сценарием автовыдачи
-  - `lumi/` — студия ухода
-  - `sayhello/` — онлайн-школа английского
-  - `forma/` — студия интерьера
-  - `move/` — фитнес-клуб
-  - `aura-event/` — event-агентство
-  - `coffee/` — кофейня
-- `projects/websites/` — многоблочные сайты услуг с калькуляторами и каталогами:
-  - `print-point/` — типография
-  - `heatline/` — инженерная компания
-- `projects/apps/` — интерактивные веб-приложения:
-  - `math-trainer/` — олимпиадный математический тренажёр (ES-модули)
+## Projects
 
-## Локальный просмотр
+| Project | Type | English preview |
+|---|---|---|
+| Northfield Supply | WooCommerce concept | [Static WordPress export](en/wordpress-demos/northfield/index.html) · [Case study](en/case-studies/northfield/) |
+| Harbor Digital Studio | Elementor concept | [Static WordPress export](en/wordpress-demos/harbor/index.html) · [Case study](en/case-studies/harbor/) |
+| Oakline Home Services | Gutenberg / PHP concept | [Static WordPress export](en/wordpress-demos/oakline/index.html) · [Case study](en/case-studies/oakline/) |
+| FrameSystem | Digital product website | [Demo](en/projects/landings/video-lesson/) |
+| Math Trainer | Interactive educational app | [Demo](en/projects/apps/math-trainer/) |
+| FORMA | Interactive estimator | [Demo](en/projects/landings/forma/) |
+| LUMI | Wellness website | [Demo](en/projects/landings/lumi/) |
+| Say Hello! | Language school | [Demo](en/projects/landings/sayhello/) |
+| MOVE / 01 | Fitness website | [Demo](en/projects/landings/move/) |
+| Aura Event | Event website | [Demo](en/projects/landings/aura-event/) |
+| Milk & Bean | Cafe website | [Demo](en/projects/landings/coffee/) |
+| Print Point | Print service website | [Demo](en/projects/websites/print-point/) |
+| Heatline | HVAC service website | [Demo](en/projects/websites/heatline/) |
 
-```bash
-python -m http.server 8000
+These are independent educational or fictional commercial concepts; no client history, business metrics or live payment integrations are claimed.
+
+## Preview locally
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Откройте http://localhost:8000/ в браузере (для `math-trainer` требуется локальный HTTP-сервер из-за ES-модулей).
+Open http://127.0.0.1:8000/en/. The Russian portfolio is the repository root. HTTP is required for the ES-module math trainer. The English practice collection is separately worded and retains the archive as further reading, not as a claim of publication permission. FrameSystem's animated preview and sample checklist are demonstrations, not a paid course; no email or payment is actually sent.
 
-## English edition (review branch)
+## WordPress source and local setup
 
-Preview locally: `python -m http.server 8000`, then open http://localhost:8000/en/. The public site on main is unchanged. The English page includes eight translated demo interfaces, two original Russian demos explicitly labelled RU (FrameSystem and Math Trainer), and three WordPress source implementations. Original screenshots are retained and identified as such.
-
-### WordPress source projects
-
-| Project | Local URL | Mail sandbox | Setup |
+| Project | Runtime port | Mailpit | Instructions |
 |---|---|---|---|
-| Oakline Home Services | http://localhost:8081 | http://localhost:8021 | [README](wordpress/oakline/README.md) |
-| Northfield Supply | http://localhost:8082 | http://localhost:8022 | [README](wordpress/northfield/README.md) |
-| Harbor Digital Studio | http://localhost:8083 | http://localhost:8023 | [README](wordpress/harbor/README.md) |
+| Oakline | 8081 | 8021 | [setup](wordpress/oakline/) |
+| Northfield | 8082 | 8022 | [setup](wordpress/northfield/) |
+| Harbor | 8083 | 8023 | [setup](wordpress/harbor/) |
 
-Each setup uses its own database, local-only port, PHP theme, seed script, and untracked credentials. WordPress cannot run on GitHub Pages. None of these projects is claimed to be live or tested in a running WordPress environment.
+Each Docker setup uses its own database, loopback port, theme, seed script, and untracked credentials. Do not deploy local admin credentials or test checkout publicly.
 
-### Before publishing
+For a disposable alternative, install Node.js and the Playground CLI with `npm install --no-save @wp-playground/cli` in a local checkout, then run `node tools/playground-local.mjs oakline` (or `northfield`, `harbor`). The script uses curl and unzip and starts a local auto-login instance; never expose it publicly.
 
-- Translate FrameSystem and Math Trainer, check task attribution and publication rights.
-- Generate screenshots of actual English interfaces and WordPress frontend/admin.
-- Run the static and runtime validation below, verify PHP lint and Docker setup, resolve any failures.
-- Northfield: add product imagery, advanced filters and explicit sample tax rates; test checkout and stock changes.
-- Harbor: verify editing seeded Elementor sections and create reusable templates.
-- Confirm the preferred English spelling of the name. Review accessibility, mobile layouts, case studies and links.
-- Merge into main only after owner approval; GitHub Pages must be configured to serve the repository root. Host WordPress separately if desired.
+All three WordPress projects were booted using PHP 8.3 in WordPress Playground with SQLite during review (not the MariaDB Docker environment). The public static exports contain actual WordPress front-end markup, adapted for static hosting, with server-dependent controls disabled. Screenshots in `qa/wordpress` are from the local applications. The local runtime is not a publicly hosted WordPress instance.
 
-Run `python tools/check_english.py` from the repository root for basic static checks (not browser or runtime tests).
+## Repository map
+
+- `en/`: English portfolio, case studies, localized browser applications, screenshots and static WordPress previews.
+- `projects/`, `assets/`, `index.html`: original Russian portfolio; preserved.
+- `wordpress/`: PHP themes, demo plugins, seeds, Compose and setup instructions.
+- `tools/`: static and browser QA and original illustration generator.
+- `qa/`: actual checks and runtime evidence; see [review report](qa/REPORT.md).
+
+## Tests
+
+```sh
+python3 tools/check_english.py
+node tools/check_math.mjs
+# Install playwright in a disposable local environment and run its browser installer.
+# Start the static server in another terminal, then:
+node tools/browser-check.cjs
+```
+
+Lighthouse and browser reports are local observations, not a guarantee of production metrics. Native Docker/MariaDB and Mailpit require an environment with Docker installed. See the review report for unresolved tests.
+
+## Publishing
+
+GitHub Pages hosts static files only, not PHP or MySQL. Review the branch and draft PR first; after the owner approves a merge, configure Pages to serve the repository root. The English entry point is `/en/`. Static exports are explicitly labeled, and demo pages use `noindex`. To host a persistent WordPress backend, provision an appropriate WordPress-capable host and remove test credentials/processes; do not expose these local instances as production stores.
+
+No hosting plans, domain names, licenses or payment processing were purchased.

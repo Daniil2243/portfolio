@@ -1,0 +1,1 @@
+</div><footer class="site-footer"><?php bloginfo('name'); ?> · Fictional portfolio concept. No real transactions.</footer></div><?php wp_footer(); ?></body></html>

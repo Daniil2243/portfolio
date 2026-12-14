@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>MOVE / 01 — FITNESS CLUB</title>
@@ -274,7 +274,7 @@ At your own pace.</h1>
   <script>
     const plan=document.querySelector('#plan'),range=document.querySelector('#range'),quantity=document.querySelector('#quantity'),total=document.querySelector('#total');
     function update(){
-      quantity.textContent=range.value+' months';
+      quantity.textContent=range.value+' month'+(Number(range.value)===1?'':'s');
       total.textContent=(Number(plan.value)*Number(range.value)).toLocaleString('en-US',{style:'currency',currency:'USD'});
     }
     plan.addEventListener('change',update);

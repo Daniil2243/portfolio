@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://daniil2243.github.io/portfolio/en/sitemap.xml

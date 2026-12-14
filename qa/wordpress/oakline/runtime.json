@@ -1,0 +1,63 @@
+{
+  "info": [
+    {
+      "name": "home",
+      "url": "/",
+      "status": 200,
+      "title": "Oakline Home Services",
+      "body": "Skip to content\nOakline Home Services\nHome\nServices\nService Areas\nAbout\nFAQ\nContact\nCONCEPT PROJECT · LOCAL WORDPRESS DEMO\nHome maintenance, made simple.\n\nPractical help for the spaces you call home.\n\nExplore your project\nGood care starts with the details.\n\nSix practical services for the everyday up"
+    },
+    {
+      "name": "mobile",
+      "url": "/",
+      "status": 200,
+      "title": "Oakline Home Services",
+      "body": "Skip to content\nOakline Home Services\nHome\nServices\nService Areas\nAbout\nFAQ\nContact\nCONCEPT PROJECT · LOCAL WORDPRESS DEMO\nHome maintenance, made simple.\n\nPractical help for the spaces you call home.\n\nExplore your project\nGood care starts with the details.\n\nSix practical services for the everyday up"
+    },
+    {
+      "name": "services",
+      "url": "/services/",
+      "status": 200,
+      "title": "Services – Oakline Home Services",
+      "body": "Skip to content\nOakline Home Services\nHome\nServices\nService Areas\nAbout\nFAQ\nContact\nServices\n\nChoose the help your home needs. Every project begins with a clear scope.\n\nFixture Installation\n\nReplace non-electrical hardware such as towel bars, cabinet pulls and shelving brackets.\n\nSeasonal Maintenanc"
+    },
+    {
+      "name": "contact",
+      "url": "/contact/",
+      "status": 200,
+      "title": "Contact – Oakline Home Services",
+      "body": "Skip to content\nOakline Home Services\nHome\nServices\nService Areas\nAbout\nFAQ\nContact\nContact\n\nRequest a free quote.\n\nName\nEmail\nProject details\nSubmit demo inquiry\n\nUse fictional contact details only. Local mail sandbox.\n\nOakline Home Services · Fictional portfolio concept. No real transactions."
+    }
+  ],
+  "consoleErrors": [],
+  "scenarios": [
+    {
+      "label": "Six services visible",
+      "pass": true,
+      "detail": "all six visible"
+    },
+    {
+      "label": "Static export of actual front-end HTML",
+      "pass": true,
+      "detail": [
+        "/",
+        "/services/",
+        "/service-areas/",
+        "/about/",
+        "/faq/",
+        "/contact/",
+        "/portfolio_service/fixture-installation/",
+        "/portfolio_service/seasonal-maintenance/",
+        "/portfolio_service/furniture-assembly/",
+        "/portfolio_service/drywall-repair/",
+        "/portfolio_service/interior-painting/",
+        "/portfolio_service/general-home-repairs/"
+      ]
+    },
+    {
+      "label": "Edit service title in Gutenberg and see updated frontend",
+      "pass": true,
+      "detail": "Published edit appeared in directory"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>lumi. — SKIN STUDIO</title>
@@ -291,7 +291,7 @@ for yourself.</h1>
   <script>
     const plan=document.querySelector('#plan'),range=document.querySelector('#range'),quantity=document.querySelector('#quantity'),total=document.querySelector('#total');
     function update(){
-      quantity.textContent=range.value+' visits';
+      quantity.textContent=range.value+' visit'+(Number(range.value)===1?'':'s');
       total.textContent=(Number(plan.value)*Number(range.value)).toLocaleString('en-US',{style:'currency',currency:'USD'});
     }
     plan.addEventListener('change',update);
