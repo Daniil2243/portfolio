@@ -1,0 +1,45 @@
+{
+  "info": [
+    {
+      "name": "home",
+      "url": "/",
+      "status": 200,
+      "title": "Harbor Digital Studio",
+      "body": "Skip to content\nHarbor Digital Studio\nHome\nServices\nWork\nInsights\nAbout\nContact\nDigital work with direction.\n\nWe build digital experiences with purpose. Clear strategy, thoughtful design systems, and fast front-end implementation.\n\nLearning portal\n\nA fictional education concept focused on responsive"
+    },
+    {
+      "name": "mobile",
+      "url": "/",
+      "status": 200,
+      "title": "Harbor Digital Studio",
+      "body": "Skip to content\nHarbor Digital Studio\nHome\nServices\nWork\nInsights\nAbout\nContact\nDigital work with direction.\n\nWe build digital experiences with purpose. Clear strategy, thoughtful design systems, and fast front-end implementation.\n\nLearning portal\n\nA fictional education concept focused on responsive"
+    },
+    {
+      "name": "pages",
+      "url": "/wp-admin/edit.php?post_type=page",
+      "status": 200,
+      "title": "Elementor | Getting Started",
+      "body": "Close\nCreate Account\nUpgrade\nElementor Account\nHello Theme\nChoose Features\nGood to Go\nYou're here!\nLet's get connected.\nTo get the most of Elementor, we'll connect your account.\nThen you can:\nAccess dozens of professionally designed templates\nManage all your sites from the My Elementor dashboard\nUnl"
+    },
+    {
+      "name": "work",
+      "url": "/work/",
+      "status": 200,
+      "title": "Work – Harbor Digital Studio",
+      "body": "Skip to content\nHarbor Digital Studio\nHome\nServices\nWork\nInsights\nAbout\nContact\nWork\n\nExplore three fictional case studies.\n\nLearning portal\n\nA fictional education concept focused on responsive layouts.\n\nRetail catalog\n\nA fictional catalog focused on structured product content.\n\nLocal service websit"
+    }
+  ],
+  "consoleErrors": [],
+  "scenarios": [
+    {
+      "label": "Elementor editor loads",
+      "pass": false,
+      "error": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:9403/wp-admin/post.php?post=5&action=elementor\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+      "label": "Static export of actual front-end HTML",
+      "pass": false,
+      "error": "Error: page.goto: Page crashed\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:9403/\", waiting until \"domcontentloaded\"\u001b[22m\n"
+    }
+  ]
+}

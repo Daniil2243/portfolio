@@ -1,0 +1,95 @@
+{
+  "info": [
+    {
+      "name": "home",
+      "url": "/",
+      "status": 200,
+      "title": "Northfield Supply",
+      "body": "Skip to content\nNORTHFIELD SUPPLY\nHome\nAbout\nContact\nShop\nCart\nCheckout\nMy account\nCONCEPT PROJECT · LOCAL WORDPRESS DEMO\nMake room for better everyday living.\n\nUseful objects for home and work.\n\nBrowse the shop\n\nThoughtfully selected essentials for your daily routine. Browse our sample collection.\n"
+    },
+    {
+      "name": "mobile",
+      "url": "/",
+      "status": 200,
+      "title": "Northfield Supply",
+      "body": "Skip to content\nNORTHFIELD SUPPLY\nHome\nAbout\nContact\nShop\nCart\nCheckout\nMy account\nCONCEPT PROJECT · LOCAL WORDPRESS DEMO\nMake room for better everyday living.\n\nUseful objects for home and work.\n\nBrowse the shop\n\nThoughtfully selected essentials for your daily routine. Browse our sample collection.\n"
+    },
+    {
+      "name": "pages",
+      "url": "/wp-admin/edit.php?post_type=page",
+      "status": 200,
+      "title": "Pages ‹ Northfield Supply — WordPress",
+      "body": "Skip to main content\nSkip to toolbar\nDashboard\nHome\nUpdates\nPosts\nAll Posts\nAdd Post\nCategories\nTags\nMedia\nLibrary\nAdd Media File\nPages\nAll Pages\nAdd Page\nComments\nServices\nServices\nAdd Post\nCase studies\nCase studies\nAdd Post\nWooCommerce\nHome 6\nOrders\nCustomers\nCoupons\nSettings\nStatus\nExtensions\nPro"
+    },
+    {
+      "name": "shop",
+      "url": "/shop/",
+      "status": 200,
+      "title": "Shop – Northfield Supply",
+      "body": "Northfield Supply\nHome / Shop\nShop\nSearch products\nCategory\nAll categories\nUncategorized\nWorkspace\nHome\nEveryday\nMinimum price\nMaximum price\nFilter\n\nShowing 1–16 of 21 results\n\nDefault sorting\nSort by popularity\nSort by latest\nSort by price: low to high\nSort by price: high to low\nBook stand\n$32.00\nA"
+    },
+    {
+      "name": "products",
+      "url": "/wp-admin/edit.php?post_type=product",
+      "status": 200,
+      "title": "Products ‹ Northfield Supply — WordPress",
+      "body": "Skip to main content\nSkip to toolbar\nDashboard\nHome\nUpdates\nPosts\nAll Posts\nAdd Post\nCategories\nTags\nMedia\nLibrary\nAdd Media File\nPages\nAll Pages\nAdd Page\nComments\nServices\nServices\nAdd Post\nCase studies\nCase studies\nAdd Post\nWooCommerce\nHome 6\nOrders\nCustomers\nCoupons\nSettings\nStatus\nExtensions\nPro"
+    },
+    {
+      "name": "orders",
+      "url": "/wp-admin/admin.php?page=wc-orders",
+      "status": 200,
+      "title": "Orders ‹ Northfield Supply — WordPress",
+      "body": "Skip to main content\nSkip to toolbar\nDashboard\nHome\nUpdates\nPosts\nAll Posts\nAdd Post\nCategories\nTags\nMedia\nLibrary\nAdd Media File\nPages\nAll Pages\nAdd Page\nComments\nServices\nServices\nAdd Post\nCase studies\nCase studies\nAdd Post\nWooCommerce\nHome 3\nOrders\nCustomers\nCoupons\nSettings\nStatus\nExtensions\nPro"
+    }
+  ],
+  "consoleErrors": [],
+  "scenarios": [
+    {
+      "label": "Catalog displays 21 products",
+      "pass": true,
+      "detail": "Showing 1–16 of 21 results"
+    },
+    {
+      "label": "Variation, cart, quantity, coupons and removal",
+      "pass": false,
+      "error": "Error: cart missing product"
+    },
+    {
+      "label": "Checkout screen",
+      "pass": false,
+      "error": "Error: checkout not available"
+    },
+    {
+      "label": "Product editor",
+      "pass": true,
+      "detail": "Edit product “Canvas organizer” ‹ Northfield Supply — WordPress"
+    },
+    {
+      "label": "Static export of actual front-end HTML",
+      "pass": true,
+      "detail": [
+        "/",
+        "/shop/",
+        "/about/",
+        "/contact/",
+        "/product/book-stand/",
+        "/product/cable-organizer/",
+        "/product/canvas-organizer/",
+        "/product/ceramic-mug/",
+        "/product/coaster-set/",
+        "/product/cotton-throw/",
+        "/product/desk-mat/",
+        "/product/felt-laptop-sleeve/",
+        "/product/glass-carafe/",
+        "/product/linen-cushion/",
+        "/product/monitor-riser/",
+        "/product/notebook/",
+        "/product/pen-tray/",
+        "/product/pocket-journal/",
+        "/product/reusable-bottle/",
+        "/product/storage-basket/"
+      ]
+    }
+  ]
+}

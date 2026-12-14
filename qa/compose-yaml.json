@@ -1,0 +1,35 @@
+[
+  {
+    "path": "wordpress/oakline/compose.yaml",
+    "YAML": "pass",
+    "services": [
+      "db",
+      "wordpress",
+      "cli",
+      "mailpit"
+    ],
+    "Docker Compose runtime": "not run; executable unavailable"
+  },
+  {
+    "path": "wordpress/northfield/compose.yaml",
+    "YAML": "pass",
+    "services": [
+      "db",
+      "wordpress",
+      "cli",
+      "mailpit"
+    ],
+    "Docker Compose runtime": "not run; executable unavailable"
+  },
+  {
+    "path": "wordpress/harbor/compose.yaml",
+    "YAML": "pass",
+    "services": [
+      "db",
+      "wordpress",
+      "cli",
+      "mailpit"
+    ],
+    "Docker Compose runtime": "not run; executable unavailable"
+  }
+]

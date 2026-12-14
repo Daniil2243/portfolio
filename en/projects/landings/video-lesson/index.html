@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FrameSystem — Course Launch Demo</title>
+  <meta name="description" content="Interactive course launch concept with a simulated checkout and downloadable sample PDF.">
+  <style>
+    :root {
+      --bg: #F6F2EA;
+      --bg-elevated: #FFFDF9;
+      --bg-muted: #EBE4D6;
+      --ink: #1B1A17;
+      --ink-soft: #57524A;
+      --ink-faint: #847D72;
+      --accent: #1D4D3C;
+      --accent-hover: #153B2D;
+      --accent-soft: #E3EDE8;
+      --warm: #B86B3D;
+      --border: #DDD4C4;
+      --border-strong: #C7BCA8;
+      --shadow-sm: 0 2px 10px rgba(27, 26, 23, 0.05);
+      --shadow-md: 0 14px 36px rgba(27, 26, 23, 0.09);
+      --shadow-lg: 0 24px 60px rgba(27, 26, 23, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --max-w: 1040px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 242, 234, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .back-link {
+      font-size: 13px;
+      color: var(--ink-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      background: var(--bg-muted);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 10px 18px;
+      transition: transform 0.15s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFDF9;
+      box-shadow: 0 4px 14px rgba(29, 77, 60, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 6px 18px rgba(29, 77, 60, 0.28);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-muted);
+    }
+
+    .btn-lg {
+      padding: 14px 26px;
+      font-size: 15px;
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 52px 0;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px;
+      font-weight: 700;
+    }
+
+    .section-lead {
+      color: var(--ink-soft);
+      font-size: 16px;
+      max-width: 600px;
+      margin: 0 0 28px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .pill-accent {
+      background: var(--accent-soft);
+      border-color: rgba(29, 77, 60, 0.2);
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      font-size: 17px;
+      color: var(--ink-soft);
+      margin: 0 0 24px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--ink-faint);
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Interactive Video Preview Player */
+    .player-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .player-stage {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #17201C;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player-poster {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .player-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(20, 24, 22, 0.35) 0%, rgba(20, 24, 22, 0.08) 45%, rgba(20, 24, 22, 0.72) 100%);
+      pointer-events: none;
+    }
+
+    .player-top-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .player-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(27, 26, 23, 0.72);
+      backdrop-filter: blur(6px);
+      color: #FFFDF9;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #D9C39E;
+      transition: background-color 0.2s ease;
+    }
+
+    .player-card.is-playing .status-dot {
+      background: #5EE0A0;
+      box-shadow: 0 0 0 4px rgba(94, 224, 160, 0.25);
+    }
+
+    .player-center-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(29, 77, 60, 0.92);
+      color: #FFFDF9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      pointer-events: auto;
+      transition: transform 0.18s ease, background-color 0.18s ease, opacity 0.2s ease;
+    }
+
+    .player-center-play:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      background: #235D49;
+    }
+
+    .player-bottom-bar {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-caption {
+      color: #FFFDF9;
+      font-size: 13px;
+      font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+
+    .player-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mini-play-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 0;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFDF9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mini-play-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 18%;
+      background: #8BE0B7;
+      border-radius: 999px;
+      transition: width 0.25s linear;
+    }
+
+    .player-time {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .chapter-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .chapter-btn {
+      text-align: left;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .chapter-btn strong {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-faint);
+      margin-bottom: 2px;
+    }
+
+    .chapter-btn.is-active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .chapter-btn.is-active strong {
+      color: var(--accent);
+    }
+
+    /* Deliverables Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Program + Audience Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .module-item {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 14px;
+      align-items: start;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .module-time {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 8px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .module-body h4 {
+      margin: 0 0 4px;
+      font-size: 15px;
+    }
+
+    .module-body p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-soft);
+    }
+
+    .audience-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .audience-box h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      margin: 0 0 14px;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.5px;
+      color: var(--ink-soft);
+    }
+
+    .check-list svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    /* Payment & Auto-Delivery Block */
+    .pricing-section {
+      background: var(--bg-muted);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pricing-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .region-switcher {
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 4px;
+      width: 100%;
+      margin-bottom: 22px;
+    }
+
+    .region-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 999px;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .region-btn.is-active {
+      background: var(--accent);
+      color: #FFFDF9;
+      box-shadow: 0 2px 8px rgba(29, 77, 60, 0.25);
+    }
+
+    .pricing-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .tariff-name {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--warm);
+      margin-bottom: 6px;
+    }
+
+    .tariff-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      margin: 0 0 10px;
+    }
+
+    .tariff-perks {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .tariff-perks li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .price-main {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .price-old {
+      font-size: 15px;
+      color: var(--ink-faint);
+      text-decoration: line-through;
+    }
+
+    .pay-methods-note {
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .delivery-guarantee {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--ink-faint);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 780px;
+    }
+
+    details.faq-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0 18px;
+      transition: border-color 0.16s ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-strong);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      padding: 16px 0;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--ink-soft);
+      transition: transform 0.2s ease;
+    }
+
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 0 16px;
+      font-size: 14px;
+      color: var(--ink-soft);
+      border-top: 1px solid var(--bg-muted);
+      padding-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--ink-faint);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Checkout & Auto-Delivery Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 19, 17, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalIn 0.2s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      background: var(--bg-muted);
+      color: var(--ink);
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .order-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .order-summary strong {
+      font-size: 17px;
+      font-family: var(--font-serif);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #FFFDF9;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 77, 60, 0.14);
+    }
+
+    .field input.is-error {
+      border-color: #B9382C;
+    }
+
+    .field-error {
+      color: #B9382C;
+      font-size: 12px;
+      margin-top: 4px;
+      display: none;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .delivery-screen {
+      display: none;
+      text-align: left;
+    }
+
+    .delivery-screen.is-active {
+      display: block;
+    }
+
+    .checkout-screen.is-hidden {
+      display: none;
+    }
+
+    .success-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(29, 77, 60, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .success-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFDF9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .delivery-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .delivery-note {
+      font-size: 12px;
+      color: var(--ink-faint);
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      border: 1px dashed var(--border-strong);
+      line-height: 1.45;
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 760px) {
+      section {
+        padding: 68px 0;
+      }
+
+      .hero {
+        padding: 52px 0 64px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.02fr 0.98fr;
+        gap: 40px;
+      }
+
+      .chapter-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .cards-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .split-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+      }
+
+      .pricing-card {
+        padding: 34px;
+      }
+
+      .pricing-body {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 30px;
+      }
+
+      .region-switcher {
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="#top" class="brand" aria-label="Back to top">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M9 3v18M3 10h18"/>
+            </svg>
+          </span>
+          <span>FrameSystem</span>
+        </a>
+        <a href="../../../index.html" class="back-link">← Portfolio</a>
+      </div>
+      <a href="#checkout-section" class="btn btn-primary">Get demo access</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section + Interactive Video Preview -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badges">
+            <span class="pill pill-accent">45-minute lesson concept</span>
+            <span class="pill">Sample PDF checklist</span>
+          </div>
+          <h1 class="hero-title">A visual system for Reels and covers</h1>
+          <p class="hero-subtitle">
+            A focused lesson and practical guide concept for creating cohesive covers, titles, and social media layouts.
+          </p>
+          <div class="hero-actions">
+            <a href="#checkout-section" class="btn btn-primary btn-lg">Get demo access · <span data-price-inline>$32</span></a>
+            <button type="button" class="btn btn-secondary btn-lg" id="heroPreviewJumpBtn">See the preview</button>
+          </div>
+          <div class="hero-meta">
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Interactive demo — no payment
+            </span>
+            <span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              Works on mobile and desktop
+            </span>
+          </div>
+        </div>
+
+        <!-- Interactive Video Preview Player -->
+        <div class="player-card" id="videoPreviewCard">
+          <div class="player-stage">
+            <!-- Inline SVG Editorial Artwork (clean, zero external assets, zero watermarks) -->
+            <svg class="player-poster" id="posterSvg" viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated lesson preview: visual system for Reels and covers">
+              <defs>
+                <linearGradient id="stageBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#1E352C"/>
+                  <stop offset="100%" stop-color="#131917"/>
+                </linearGradient>
+                <linearGradient id="cardWarm" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#F6F1E7"/>
+                  <stop offset="100%" stop-color="#EAE1D0"/>
+                </linearGradient>
+              </defs>
+              <rect width="640" height="400" fill="url(#stageBg)"/>
+              <!-- Subtle layout grid -->
+              <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+                <line x1="80" y1="0" x2="80" y2="400"/>
+                <line x1="240" y1="0" x2="240" y2="400"/>
+                <line x1="400" y1="0" x2="400" y2="400"/>
+                <line x1="560" y1="0" x2="560" y2="400"/>
+                <line x1="0" y1="100" x2="640" y2="100"/>
+                <line x1="0" y1="200" x2="640" y2="200"/>
+                <line x1="0" y1="300" x2="640" y2="300"/>
+              </g>
+
+              <!-- 3 Reels Cover Mockups -->
+              <g transform="translate(54, 48)">
+                <rect x="0" y="16" width="150" height="256" rx="16" fill="url(#cardWarm)"/>
+                <rect x="14" y="34" width="64" height="16" rx="8" fill="#1D4D3C"/>
+                <rect x="14" y="64" width="122" height="92" rx="10" fill="#D5C8B3"/>
+                <circle cx="52" cy="102" r="18" fill="#B86B3D" fill-opacity="0.85"/>
+                <rect x="14" y="172" width="108" height="12" rx="4" fill="#1B1A17"/>
+                <rect x="14" y="192" width="84" height="10" rx="4" fill="#57524A" fill-opacity="0.65"/>
+                <!-- Safe zone frame -->
+                <rect id="svgHighlight1" x="10" y="28" width="130" height="196" rx="8" fill="none" stroke="#8BE0B7" stroke-width="2" stroke-dasharray="5 4" opacity="0.9"/>
+              </g>
+
+              <g transform="translate(245, 34)">
+                <rect x="0" y="0" width="156" height="276" rx="18" fill="#FFFDF9" stroke="#C7BCA8" stroke-width="1.5"/>
+                <rect x="16" y="22" width="124" height="14" rx="4" fill="#1B1A17"/>
+                <rect x="16" y="44" width="88" height="11" rx="4" fill="#B86B3D"/>
+                <rect x="16" y="72" width="124" height="132" rx="12" fill="#23483A"/>
+                <path d="M36 168 L74 116 L104 148 L122 128 L134 168 Z" fill="#E3EDE8" fill-opacity="0.35"/>
+                <circle cx="106" cy="104" r="13" fill="#F2DEC0"/>
+                <rect x="16" y="220" width="124" height="32" rx="10" fill="#EAE1D0"/>
+                <rect id="svgHighlight2" x="12" y="16" width="132" height="50" rx="6" fill="none" stroke="#F3C677" stroke-width="2" opacity="0"/>
+              </g>
+
+              <g transform="translate(436, 56)">
+                <rect x="0" y="10" width="150" height="252" rx="16" fill="#222523" stroke="#3F4742" stroke-width="1.5"/>
+                <rect x="16" y="34" width="46" height="14" rx="7" fill="#B86B3D"/>
+                <rect x="16" y="62" width="118" height="16" rx="4" fill="#F6F2EA"/>
+                <rect x="16" y="86" width="92" height="12" rx="4" fill="#F6F2EA" fill-opacity="0.65"/>
+                <rect x="16" y="118" width="118" height="112" rx="10" fill="#2F3B36"/>
+                <rect id="svgHighlight3" x="12" y="28" width="126" height="208" rx="8" fill="none" stroke="#8BE0B7" stroke-width="2" stroke-dasharray="4 4" opacity="0"/>
+              </g>
+            </svg>
+
+            <div class="player-overlay">
+              <div class="player-top-info">
+                <span class="player-status-badge">
+                  <span class="status-dot"></span>
+                  <span id="playerStatusText">Simulated lesson preview · Press play</span>
+                </span>
+                <span class="player-status-badge">Preview demo</span>
+              </div>
+
+              <button type="button" class="player-center-play" id="centerPlayBtn" aria-label="Play lesson preview">
+                <svg id="centerPlayIcon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </button>
+
+              <div class="player-bottom-bar">
+                <div class="player-caption" id="playerCaption">01 · Grid and safe cover margins</div>
+                <div class="player-controls-row">
+                  <button type="button" class="mini-play-btn" id="miniPlayBtn" aria-label="Play or pause">
+                    <svg id="miniPlayIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </button>
+                  <div class="progress-track" id="progressTrack" role="slider" tabindex="0" aria-label="Lesson timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10">
+                    <div class="progress-fill" id="progressFill" style="width: 10%;"></div>
+                  </div>
+                  <span class="player-time" id="playerTime">04:30 / 45:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter-strip" role="tablist" aria-label="Lesson chapters">
+            <button type="button" class="chapter-btn is-active" data-chapter="0" data-progress="10" data-time="04:30 / 45:00" data-caption="01 · Grid and safe cover margins">
+              <strong>04:30</strong>Grid and margins
+            </button>
+            <button type="button" class="chapter-btn" data-chapter="1" data-progress="36" data-time="16:15 / 45:00" data-caption="02 · Heading hierarchy and cover contrast">
+              <strong>16:15</strong>Typography
+            </button>
+            <button type="button" class="chapter-btn" data-chapter="2" data-progress="64" data-time="28:40 / 45:00" data-caption="03 · A restrained three-color palette">
+              <strong>28:40</strong>Color and tone
+            </button>
+            <button type="button" class="chapter-btn" data-chapter="3" data-progress="88" data-time="39:30 / 45:00" data-caption="04 · Building reusable layouts">
+              <strong>39:30</strong>Templates
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What You Get -->
+    <section id="deliverables">
+      <div class="container">
+        <span class="section-eyebrow">Digital product concept</span>
+        <h2 class="section-title">What's included in the concept</h2>
+        <p class="section-lead">A compact learning experience with an immediately useful sample checklist.</p>
+
+        <div class="cards-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+              </svg>
+            </div>
+            <h3>45-minute lesson concept</h3>
+            <p>A step-by-step approach to building a consistent grid, selecting typefaces, and assembling covers.</p>
+            <span class="card-tag">Interactive chapter preview</span>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </div>
+            <h3>Downloadable sample PDF</h3>
+            <p>A practical checklist covering titles, safe areas, and contrast over photography.</p>
+            <span class="card-tag">PDF for mobile and desktop</span>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <h3>Checklist and layout principles</h3>
+            <p>Plan 9:16 and 4:5 covers to keep important text and details within the visible frame.</p>
+            <span class="card-tag">Layout planning</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program & Audience -->
+    <section id="program">
+      <div class="container split-grid">
+        <div>
+          <span class="section-eyebrow">Curriculum</span>
+          <h2 class="section-title">Lesson outline</h2>
+          <p class="section-lead">Five focused sections, from reviewing a feed to planning reusable covers.</p>
+
+          <div class="module-list">
+            <div class="module-item">
+              <span class="module-time">00:00</span>
+              <div class="module-body">
+                <h4>1. Identify visual clutter</h4>
+                <p>Recognize inconsistent spacing, typography, and color.</p>
+              </div>
+            </div>
+            <div class="module-item">
+              <span class="module-time">09:20</span>
+              <div class="module-body">
+                <h4>2. Grids and safe areas</h4>
+                <p>Keep text inside safe regions for both vertical covers and profile previews.</p>
+              </div>
+            </div>
+            <div class="module-item">
+              <span class="module-time">18:45</span>
+              <div class="module-body">
+                <h4>3. Screen-readable typography</h4>
+                <p>Pair two typefaces, test mobile heading sizes, and use contrasting backgrounds.</p>
+              </div>
+            </div>
+            <div class="module-item">
+              <span class="module-time">29:10</span>
+              <div class="module-body">
+                <h4>4. A three-color system</h4>
+                <p>Build a consistent palette without overwhelming the frame.</p>
+              </div>
+            </div>
+            <div class="module-item">
+              <span class="module-time">37:00</span>
+              <div class="module-body">
+                <h4>5. Build a reusable cover</h4>
+                <p>Assemble a cover, check it against the checklist, and save a reusable preset.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="audience-box">
+          <span class="section-eyebrow">Audience</span>
+          <h3>Who this concept is for</h3>
+          <ul class="check-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Independent professionals,</strong> who want a consistent publishing workflow.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Social media and content creators,</strong> who need a repeatable client delivery process.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Small brands and studios,</strong> looking for a consistent visual standard.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Busy creators</strong> who prefer a concise tool and reference guide.</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Payment & Auto-Delivery Interactive Block -->
+    <section class="pricing-section" id="checkout-section">
+      <div class="container">
+        <div class="pricing-card">
+          
+
+          <div class="pricing-body">
+            <div>
+              <div class="tariff-name">Complete concept</div>
+              <h2 class="tariff-title">Lesson + PDF checklist</h2>
+              <ul class="tariff-perks">
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Animated chapter preview
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Sample checklist with practical examples
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Reusable layout principles
+                </li>
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  Local download — no account needed
+                </li>
+              </ul>
+            </div>
+
+            <div class="price-box">
+              <div class="price-row">
+                <span class="price-main" id="priceMain">$32</span>
+                
+              </div>
+              <div class="pay-methods-note" id="payMethodsNote">
+                Demo only. No payment processor is connected and no money is collected.
+              </div>
+              <button type="button" class="btn btn-primary btn-lg" id="openCheckoutBtn">
+                Open demo checkout
+              </button>
+              <div class="delivery-guarantee">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Instant on-screen sample download
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <span class="section-eyebrow">FAQ</span>
+        <h2 class="section-title">Before trying the demo</h2>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>Does this demo accept payments?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              No. This is a simulated checkout. It never collects bank details or charges a card.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>How does the demonstration unlock the sample?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Submitting sample details opens the delivery screen with the preview and PDF download. No email is sent.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Can I view the preview and PDF on my phone?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              Yes. The preview adapts to the screen, and the sample PDF uses large text.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Do I need paid software to open the PDF?</span>
+              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="faq-answer">
+              The checklist downloads as a standard <code>.pdf</code> file that opens on common desktop and mobile devices. No paid software is required.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>FrameSystem · Visual system for Reels and covers</span>
+      <a href="../../../index.html">← Back to portfolio</a>
+    </div>
+  </footer>
+
+  <!-- Checkout & Auto-Delivery Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Demo checkout</h3>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Step 1: Checkout Form -->
+        <form class="checkout-screen" id="checkoutForm" novalidate>
+          <div class="order-summary">
+            <div>
+              <div>Lesson + PDF checklist</div>
+              <small id="modalMethodLabel" style="color: var(--ink-soft);">Simulated order</small>
+            </div>
+            <strong id="modalPriceLabel">$32</strong>
+          </div>
+
+          <div class="field">
+            <label for="buyerName">Sample name</label>
+            <input type="text" id="buyerName" name="name" placeholder="Demo User" value="Demo User" autocomplete="off" required>
+            <div class="field-error" id="nameError">Enter at least 2 characters.</div>
+          </div>
+
+          <div class="field">
+            <label for="buyerEmail">Sample email (not sent or stored)</label>
+            <input type="email" id="buyerEmail" name="email" placeholder="demo@example.com" value="demo@example.com" autocomplete="off" required>
+            <div class="field-error" id="emailError">Enter a valid sample email.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 6px;">
+            Simulate order · <span id="submitBtnPrice">$32</span>
+          </button>
+        </form>
+
+        <!-- Step 2: Instant Auto-Delivery Screen -->
+        <div class="delivery-screen" id="deliveryScreen">
+          <div class="success-banner">
+            <div class="success-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <strong style="display: block; font-size: 15px;">Simulation complete · Sample unlocked</strong>
+              <span style="font-size: 13px; color: var(--ink-soft);" id="deliveryRecipientText">No payment or email was sent.</span>
+            </div>
+          </div>
+
+          <div class="delivery-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="watchLessonBtn" style="width: 100%;">
+              View lesson preview
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="downloadPdfBtn" style="width: 100%;">
+              Download sample PDF checklist
+            </button>
+          </div>
+
+          <div class="delivery-note">
+            This interactive checkout and digital delivery demonstration generates a real PDF locally in your browser without sending data to a server.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // --- 1. Interactive Video Preview Player ---
+      const playerCard = document.getElementById('videoPreviewCard');
+      const centerPlayBtn = document.getElementById('centerPlayBtn');
+      const miniPlayBtn = document.getElementById('miniPlayBtn');
+      const centerPlayIcon = document.getElementById('centerPlayIcon');
+      const miniPlayIcon = document.getElementById('miniPlayIcon');
+      const statusText = document.getElementById('playerStatusText');
+      const captionEl = document.getElementById('playerCaption');
+      const progressFill = document.getElementById('progressFill');
+      const progressTrack = document.getElementById('progressTrack');
+      const timeEl = document.getElementById('playerTime');
+      const chapterBtns = Array.from(document.querySelectorAll('.chapter-btn'));
+      const heroPreviewJumpBtn = document.getElementById('heroPreviewJumpBtn');
+
+      const hl1 = document.getElementById('svgHighlight1');
+      const hl2 = document.getElementById('svgHighlight2');
+      const hl3 = document.getElementById('svgHighlight3');
+
+      const TOTAL_SECONDS = 45 * 60;
+      let isPlaying = false;
+      let progressPct = 10;
+      let timerId = null;
+
+      const PLAY_SVG = '<polygon points="6 4 20 12 6 20 6 4"/>';
+      const PAUSE_SVG = '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>';
+
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function updateArtworkHighlight(pct) {
+        if (pct < 30) {
+          hl1.setAttribute('opacity', '0.95');
+          hl2.setAttribute('opacity', '0');
+          hl3.setAttribute('opacity', '0');
+        } else if (pct < 60) {
+          hl1.setAttribute('opacity', '0.25');
+          hl2.setAttribute('opacity', '0.95');
+          hl3.setAttribute('opacity', '0');
+        } else {
+          hl1.setAttribute('opacity', '0');
+          hl2.setAttribute('opacity', '0.25');
+          hl3.setAttribute('opacity', '0.95');
+        }
+      }
+
+      function syncChapterByProgress(pct) {
+        let activeIdx = 0;
+        chapterBtns.forEach((btn, idx) => {
+          const threshold = Number(btn.dataset.progress);
+          if (pct >= threshold - 2) activeIdx = idx;
+        });
+        chapterBtns.forEach((btn, idx) => {
+          btn.classList.toggle('is-active', idx === activeIdx);
+        });
+        captionEl.textContent = chapterBtns[activeIdx].dataset.caption;
+      }
+
+      function renderProgress(pct) {
+        progressPct = Math.max(0, Math.min(100, pct));
+        progressFill.style.width = progressPct + '%';
+        progressTrack.setAttribute('aria-valuenow', String(Math.round(progressPct)));
+        const curSec = (progressPct / 100) * TOTAL_SECONDS;
+        timeEl.textContent = formatTime(curSec) + ' / 45:00';
+        updateArtworkHighlight(progressPct);
+        syncChapterByProgress(progressPct);
+      }
+
+      function setPlaying(nextState) {
+        isPlaying = nextState;
+        playerCard.classList.toggle('is-playing', isPlaying);
+        centerPlayIcon.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
+        miniPlayIcon.innerHTML = isPlaying ? PAUSE_SVG : PLAY_SVG;
+        statusText.textContent = isPlaying ? 'Preview playing' : 'Preview paused';
+
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+        if (isPlaying) {
+          timerId = setInterval(() => {
+            if (progressPct >= 99) {
+              renderProgress(10);
+            } else {
+              renderProgress(progressPct + 0.6);
+            }
+          }, 300);
+        }
+      }
+
+      centerPlayBtn.addEventListener('click', () => setPlaying(!isPlaying));
+      miniPlayBtn.addEventListener('click', () => setPlaying(!isPlaying));
+
+      chapterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetPct = Number(btn.dataset.progress);
+          renderProgress(targetPct);
+          if (!isPlaying) setPlaying(true);
+        });
+      });
+
+      progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = (e.clientX - rect.left) / rect.width;
+        renderProgress(ratio * 100);
+      });
+
+      progressTrack.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();renderProgress(e.key==='Home'?0:e.key==='End'?100:progressPct+(e.key==='ArrowRight'?5:-5));}});
+      heroPreviewJumpBtn.addEventListener('click', () => {
+        playerCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (!isPlaying) setPlaying(true);
+      });
+
+      const REGIONS = {demo:{label:'Simulated order',price:'$32'}}; const currentRegion='demo';
+      // --- 3. Checkout Simulation Modal & Auto-Delivery ---
+      const modal = document.getElementById('checkoutModal');
+      const openCheckoutBtn = document.getElementById('openCheckoutBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalMethodLabel = document.getElementById('modalMethodLabel');
+      const modalPriceLabel = document.getElementById('modalPriceLabel');
+      const submitBtnPrice = document.getElementById('submitBtnPrice');
+      const checkoutForm = document.getElementById('checkoutForm');
+      const deliveryScreen = document.getElementById('deliveryScreen');
+      const deliveryRecipientText = document.getElementById('deliveryRecipientText');
+      const buyerName = document.getElementById('buyerName');
+      const buyerEmail = document.getElementById('buyerEmail');
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const watchLessonBtn = document.getElementById('watchLessonBtn');
+      const downloadPdfBtn = document.getElementById('downloadPdfBtn');
+
+      function openModal() {
+        const cfg = REGIONS[currentRegion];
+        modalMethodLabel.textContent = cfg.label;
+        modalPriceLabel.textContent = cfg.price;
+        submitBtnPrice.textContent = cfg.price;
+        modalTitle.textContent = 'Demo checkout';
+        checkoutForm.classList.remove('is-hidden');
+        deliveryScreen.classList.remove('is-active');
+        modal.classList.add('is-open');
+        setTimeout(() => buyerName.focus(), 60);
+      }
+
+      function closeModal() {
+        modal.classList.remove('is-open'); openCheckoutBtn.focus();
+      }
+
+      openCheckoutBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+      });
+
+      function validateForm() {
+        const nameVal = buyerName.value.trim();
+        const emailVal = buyerEmail.value.trim();
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal);
+        const nameOk = nameVal.length >= 2;
+
+        buyerName.classList.toggle('is-error', !nameOk);
+        nameError.classList.toggle('is-visible', !nameOk);
+        buyerEmail.classList.toggle('is-error', !emailOk);
+        emailError.classList.toggle('is-visible', !emailOk);
+
+        return nameOk && emailOk;
+      }
+
+      checkoutForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!validateForm()) return;
+
+        const nameVal = buyerName.value.trim();
+        const emailVal = buyerEmail.value.trim();
+        modalTitle.textContent = 'Your sample is ready';
+        deliveryRecipientText.textContent = 'Sample unlocked. No payment or email was sent.';
+        checkoutForm.classList.add('is-hidden');
+        deliveryScreen.classList.add('is-active');
+      });
+
+      watchLessonBtn.addEventListener('click', () => {
+        closeModal();
+        playerCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setPlaying(true);
+      });
+
+      // --- 4. Client-Side Real PDF Blob Generator (Canvas -> JPEG -> PDF 1.4) ---
+      function generateChecklistPdfBlob(recipientName) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1240;
+        canvas.height = 1754; // A4 @ 150 DPI
+        const ctx = canvas.getContext('2d');
+
+        // Background
+        ctx.fillStyle = '#F6F2EA';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        // Top accent bar
+        ctx.fillStyle = '#1D4D3C';
+        ctx.fillRect(0, 0, canvas.width, 130);
+
+        ctx.fillStyle = '#FFFDF9';
+        ctx.font = 'bold 34px Georgia, serif';
+        ctx.fillText('FrameSystem · Visual system for Reels', 72, 68);
+        ctx.font = '22px Arial, sans-serif';
+        ctx.fillStyle = '#CFE3DA';
+        ctx.fillText('Lesson checklist (prepared for ' + (recipientName || 'demo participant') + ')', 72, 104);
+
+        const items = [
+          ['01. Grid and safe margins', 'Keep titles within the central safe area; preview the crop before publishing.'],
+          ['02. Heading hierarchy', 'Use a distinctive headline typeface and a neutral supporting typeface.'],
+          ['03. Text contrast over photos', 'Use a dark overlay or solid background when text needs more contrast.'],
+          ['04. Three-color palette', 'Choose one background, one dark text color, and one accent for buttons and labels.'],
+          ['05. Reusable layouts', 'Save reusable layouts and update the image, heading, and category label.']
+        ];
+
+        let y = 215;
+        items.forEach(([title, desc]) => {
+          ctx.fillStyle = '#FFFDF9';
+          ctx.strokeStyle = '#DDD4C4';
+          ctx.lineWidth = 2;
+          ctx.fillRect(72, y, 1096, 220);
+          ctx.strokeRect(72, y, 1096, 220);
+
+          ctx.fillStyle = '#1D4D3C';
+          ctx.font = 'bold 30px Georgia, serif';
+          ctx.fillText(title, 108, y + 64);
+
+          ctx.fillStyle = '#4A463F';
+          ctx.font = '24px Arial, sans-serif';
+          const words = desc.split(' ');
+          let line = '';
+          let lineY = y + 116;
+          words.forEach((w) => {
+            const test = line + w + ' ';
+            if (ctx.measureText(test).width > 1010) {
+              ctx.fillText(line.trim(), 108, lineY);
+              line = w + ' ';
+              lineY += 38;
+            } else {
+              line = test;
+            }
+          });
+          if (line.trim()) ctx.fillText(line.trim(), 108, lineY);
+
+          y += 250;
+        });
+
+        ctx.fillStyle = '#847D72';
+        ctx.font = '20px Arial, sans-serif';
+        ctx.fillText('Generated locally in your browser · FrameSystem', 72, 1680);
+
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+        const base64 = dataUrl.split(',')[1];
+        const binStr = atob(base64);
+        const imgBytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+        // Build minimal valid 1-page PDF 1.4 embedding the JPEG
+        const enc = new TextEncoder();
+        const parts = [];
+        const offsets = [];
+        let length = 0;
+
+        function pushStr(str) {
+          const b = enc.encode(str);
+          parts.push(b);
+          length += b.length;
+        }
+
+        function pushBytes(b) {
+          parts.push(b);
+          length += b.length;
+        }
+
+        pushStr('%PDF-1.4\n');
+        offsets.push(length);
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        offsets.push(length);
+        pushStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+
+        offsets.push(length);
+        pushStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+
+        offsets.push(length);
+        pushStr('4 0 obj\n<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + imgBytes.length + ' >>\nstream\n');
+        pushBytes(imgBytes);
+        pushStr('\nendstream\nendobj\n');
+
+        const contentStream = 'q\n595 0 0 842 0 0 cm\n/Im0 Do\nQ\n';
+        offsets.push(length);
+        pushStr('5 0 obj\n<< /Length ' + contentStream.length + ' >>\nstream\n' + contentStream + 'endstream\nendobj\n');
+
+        const xrefStart = length;
+        pushStr('xref\n0 6\n0000000000 65535 f \n');
+        offsets.forEach((off) => {
+          pushStr(String(off).padStart(10, '0') + ' 00000 n \n');
+        });
+        pushStr('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n' + xrefStart + '\n%%EOF');
+
+        return new Blob(parts, { type: 'application/pdf' });
+      }
+
+      downloadPdfBtn.addEventListener('click', () => {
+        const blob = generateChecklistPdfBlob(buyerName.value.trim());
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'FrameSystem-Checklist-Guide.pdf';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      });
+    })();
+  </script>
+</body>
+</html>
