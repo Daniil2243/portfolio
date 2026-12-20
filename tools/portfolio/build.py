@@ -33,6 +33,11 @@ def page(path,title,desc,inner,img='autos',theme=''):
 <footer id="contact"><div><h2>{t('Обсудим проект?','Have a project in mind?')}</h2><p>{t('Напишите, что нужно сделать и к какому сроку. Если есть макет или действующий сайт, приложите ссылку.','Tell me what you need and when you need it. A link to a design or an existing site is a helpful starting point.')}</p>
 <div class="contact-links"><a class="link" href="https://t.me/johanny224">Telegram {arrow}</a><a class="link" href="mailto:danilunkovskij@gmail.com">danilunkovskij@gmail.com {arrow}</a><a class="link" href="{GH}">GitHub {arrow}</a></div>
 <div class="bottom"><span>© {name}</span><a href="#top">{t('Наверх','Back to top')} ↑</a></div></div></footer></body></html>'''
+ if en:
+  for key,*_ in items:
+   if Path('en/work/'+key+'.webp').exists():
+    site=site.replace(r+'work/'+key,r+'en/work/'+key)
+    head=head.replace(ROOT+'work/'+key,ROOT+'en/work/'+key)
  f=Path(full,'index.html');f.parent.mkdir(exist_ok=True,parents=True);f.write_text(head+site)
 def label(n):return n.split('~')[-1 if en else 0]
 def card(i,feature=False):
@@ -73,7 +78,7 @@ for en in [0,1]:
   if k in external:demo=external[k]
   elif cms:
    source=SRC+'wordpress/'+k
-   demo='https://playground.wordpress.net/?blueprint-url='+ROOT+'wordpress/'+k+'/blueprint.json'
+   demo='https://playground.wordpress.net/?blueprint-url='+ROOT+'wordpress/'+('dental-en' if k=='dental' and en else k)+'/blueprint.json'
   else:
    kind='apps' if k in ['math-trainer','yambda','line','autos'] else 'websites' if k in ['heatline','print-point'] else 'landings'
    path=langpath+f'projects/{kind}/{k}/'
@@ -88,7 +93,7 @@ for en in [0,1]:
   if price!='0':
    quote=t(['','10–20 тыс. ₽','15–35 тыс. ₽','30–65 тыс. ₽','50–110 тыс. ₽'],['','$250–500','$400–850','$800–1,600','$1,200–2,800'])[int(price)]
    rows.append((t('Ориентир по бюджету','Indicative budget'),quote+t(' за похожий объём. Лицензии, хостинг и внешние интеграции оцениваются отдельно.',' for a similar scope. Hosting, licenses and external integrations are quoted separately.')))
-  note=t('',' · Russian demo') if k in ['dental',*external] else ''
+  note=t('',' · Russian demo') if k in external else ''
   adjacent=items[(i+1)%len(items)]
   screens=''.join(f'<a href="ROOT/work/{k}{s}.webp"><img src="ROOT/work/{k}{s}.webp" width="{w}" height="{h}" alt="{escape(title)} · {alt}"></a>' for s,w,h,alt in [('',1440,960,t('Экран компьютера','Desktop view')),('-mobile',390,844,t('Мобильный экран','Mobile view'))])
   details=''.join(f'<div><dt>{key}</dt><dd>{escape(value)}</dd></div>' for key,value in rows)
