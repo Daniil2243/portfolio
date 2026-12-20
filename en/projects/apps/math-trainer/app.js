@@ -11,7 +11,7 @@ const progress=()=>state.tasks[selected]??(state.tasks[selected]={attempts:0,hin
 function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{storageAvailable=false;$('storage-alert').hidden=false;}}
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function setTopics(){const old=$('topic').value;const topics=[...new Set(TASKS.filter(t=>String(t.year)===$('year').value).map(t=>t.topic))];$('topic').innerHTML='<option value="all">All topics</option>'+topics.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');if(topics.includes(old))$('topic').value=old;}
-function filtered(){const year=$('year').value,topic=$('topic').value,q=$('search').value.trim().toLocaleLowerCase('en-US');return TASKS.filter(t=>String(t.year)===year&&(topic==='all'||t.topic===topic)&&(!q||(`${t.no} ${t.title} ${t.topic}`).toLocaleLowerCase('en-US').includes(q)));}
+function filtered(){const year=$('year').value,topic=$('topic').value,q=$('search').value.trim().toLocaleLowerCase('en-US');return TASKS.filter(t=>(!$("remaining").checked||!state.tasks[t.id]?.solved)&&String(t.year)===year&&(topic==='all'||t.topic===topic)&&(!q||(`${t.no} ${t.title} ${t.topic}`).toLocaleLowerCase('en-US').includes(q)));}
 function renderList(){const list=filtered();$('list-caption').textContent=$('year').value==='warm'?'Quick warm-ups':`Practice set ${$('year').value}`;$('list-count').textContent=list.length;$('task-list').innerHTML=list.length?list.map(t=>{const p=state.tasks[t.id];const status=p?.solved?'✓':p?.revealed?'◉':p?.attempts||p?.hints?'·':'';return `<button class="task-link${t.id===selected?' active':''}" data-task="${t.id}" ${t.id===selected?'aria-current="true"':''}><span class="task-num">${t.no}</span><span class="task-name">${esc(t.title)}<small>${esc(t.topic)}</small></span><span class="task-status" aria-label="${p?.solved?'Solved':p?.revealed?'Solution revealed':p?.attempts||p?.hints?'In progress':'Not started'}">${status}</span></button>`;}).join(''):'<p class="empty-list">No matching exercises. Try another topic or clear the search.</p>';
  const i=list.findIndex(t=>t.id===selected);$('prev').disabled=i<=0;$('next').disabled=i<0||i>=list.length-1;
 }
@@ -61,3 +61,5 @@ $('export-progress').addEventListener('click',()=>{const blob=new Blob([JSON.str
 window.addEventListener('popstate',()=>{const t=TASKS.find(t=>t.id===location.hash.slice(1));if(t)selectTask(t.id,{resetFilters:true,push:false});});
 window.addEventListener('hashchange',()=>{const t=TASKS.find(t=>t.id===location.hash.slice(1));if(t&&t.id!==selected)selectTask(t.id,{resetFilters:true,push:false});});
 $('year').value=String(current().year);setTopics();renderTask();
+
+$('remaining').addEventListener('change',renderList);

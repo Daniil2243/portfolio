@@ -1,0 +1,24 @@
+# Media sources
+Original interface captures in work/. Onest is distributed with Onest-OFL.txt. Illustrative stock photos from Unsplash, not client commissions.
+- room.webp — https://images.unsplash.com/photo-1600210492486-724fe5c67fb0
+- room2.webp — https://images.unsplash.com/photo-1600607687920-4e2a09cf159d
+- room3.webp — https://images.unsplash.com/photo-1600607687939-ce8a6c25118c
+- coffee2.webp — https://images.unsplash.com/photo-1509042239860-f550ce710b93
+- event2.webp — https://images.unsplash.com/photo-1511795409834-ef04bbd61622
+- event3.webp — https://images.unsplash.com/photo-1511578314322-379afb476865
+- event4.webp — https://images.unsplash.com/photo-1464366400600-7168b8af9bc3
+- gym2.webp — https://images.unsplash.com/photo-1517836357463-d25dfeac3438
+- dental.webp — https://images.unsplash.com/photo-1629909613654-28e377c37b09
+- lumi.webp — https://images.unsplash.com/photo-1570172619644-dfd03ed5d881
+- c.webp — https://images.unsplash.com/photo-1503376780353-7e6692767b70
+- g.webp — https://images.unsplash.com/photo-1610880846497-7257b23f6138
+- i.webp — https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8
+- j.webp — https://images.unsplash.com/photo-1555215695-3004980ad54e
+- k.webp — https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e
+- n.webp — https://images.unsplash.com/photo-1580273916550-e323be2ae537
+- p.webp — https://images.unsplash.com/photo-1502877338535-766e1452684a
+- q.webp — https://images.unsplash.com/photo-1611651338412-8403fa6e3599
+- r.webp — https://images.unsplash.com/photo-1617531653332-bd46c24f2068
+- w.webp — https://images.unsplash.com/photo-1617814076367-b759c7d7e738
+- y.webp — https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a
+- house.webp — https://images.unsplash.com/photo-1600596542815-ffad4c1539a9

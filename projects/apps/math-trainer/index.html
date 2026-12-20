@@ -6,7 +6,7 @@
  <title>Математика по шагам · ИТМО</title>
  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23163e35'/%3E%3Ctext x='32' y='45' text-anchor='middle' fill='%23dbefa5' font-size='44' font-family='Georgia'%3EΣ%3C/text%3E%3C/svg%3E">
  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.js"></script>
-</head>
+<link rel="stylesheet" href="../../../media/type.css"><style>body,button,input,select,textarea{font-family:Onest,Arial,sans-serif}@media(max-width:650px){.intro h1,.intro p{display:none}.intro{padding-block:6px;margin-block:6px}}</style><link rel="icon" href="data:,"></head>
 <body>
  <a class="skip" href="#main">Перейти к задаче</a>
  <div class="shell">
@@ -16,7 +16,7 @@
    <label class="control-label" for="year">Год олимпиады</label>
    <select id="year"><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="warm">Разминка · основы</option></select>
    <label class="control-label" for="topic">Тема</label><select id="topic"></select>
-   <label class="sr-only" for="search">Поиск задачи</label><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Найти задачу…" autocomplete="off"></div>
+   <label class="sr-only" for="search">Поиск задачи</label><label style="display:flex;align-items:center;gap:6px;font-size:14px;margin:12px 0"><input type="checkbox" style="width:17px;height:17px" id="remaining">Только нерешённые</label><div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Найти задачу…" autocomplete="off"></div>
    <div class="list-heading"><span id="list-caption">Задачи 2025 года</span><span id="list-count"></span></div>
    <nav id="task-list" aria-label="Задачи выбранного года"></nav>
    <button id="warmup" class="warmup-link"><span aria-hidden="true">↗</span><span>Нужна база?<small>4 короткие разминки</small></span></button>

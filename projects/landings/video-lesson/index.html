@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Визуальная система для Reels и обложек — Видеоурок и PDF-гайд</title>
-  <meta name="description" content="Онлайн-урок 45 минут и 28-страничная PDF-инструкция по созданию цельной визуальной системы для Reels, обложек и экспертного контента. Мгновенный доступ после оплаты.">
+  <meta name="description" content="Онлайн-урок 45 минут и пример PDF-инструкции по созданию цельной визуальной системы для Reels, обложек и экспертного контента. Мгновенный доступ после оплаты.">
   <style>
     :root {
       --bg: #F6F2EA;
@@ -1037,7 +1037,7 @@
       }
     }
   </style>
-</head>
+<link rel="stylesheet" href="../../../media/type.css"><style>body,button,input{font-family:Onest,Arial,sans-serif}.hero-grid>*,.container *{min-width:0}.hero-title{overflow-wrap:anywhere}@media(max-width:520px){.container{width:100%;padding-inline:16px}.btn,.pill,.region-btn,.chapter-btn{white-space:normal;max-width:100%;padding-inline:10px;overflow-wrap:anywhere}.hero-title{font-size:34px}.hero-badges,.hero-meta,.hero-actions,.region-switcher,.price-row,.player-top-info,header .container{flex-wrap:wrap}.hero-grid,.pricing-grid{grid-template-columns:minmax(0,1fr)}.chapter-strip{grid-template-columns:repeat(2,1fr)}.price-main{font-size:34px}}</style><link rel="icon" href="data:,"></head>
 <body>
 
   <!-- Top Bar -->
@@ -1066,9 +1066,9 @@
         <div>
           <div class="hero-badges">
             <span class="pill pill-accent">Видеоурок 45 мин · HD</span>
-            <span class="pill">PDF-гайд 28 стр. + шаблоны</span>
+            <span class="pill">PDF-чек-лист</span>
           </div>
-          <h1 class="hero-title">Визуальная система для Reels и обложек</h1>
+          <div style="font-size:14px;margin:10px 0">Демонстрация · Плеер воспроизводит анимацию. Оплата и письма отключены.</div><h1 class="hero-title">Визуальная система для Reels и обложек</h1>
           <p class="hero-subtitle">
             Один чёткий видеоурок и настольная PDF-инструкция, чтобы ваши обложки, титры и лента собирались за 15 минут и выглядели как единый медиа-бренд.
           </p>
@@ -1079,7 +1079,7 @@
           <div class="hero-meta">
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              Доступ сразу после оплаты
+              Без списаний и писем
             </span>
             <span>
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
@@ -1198,7 +1198,7 @@
     <section id="deliverables">
       <div class="container">
         <span class="section-eyebrow">Формат мини-продукта</span>
-        <h2 class="section-title">Что вы получите сразу после оплаты</h2>
+        <h2 class="section-title">Что входит в демоверсию</h2>
         <p class="section-lead">Никаких долгих модулей на 6 недель. Концентрированная практика, которую можно применить в тот же вечер.</p>
 
         <div class="cards-3">
@@ -1219,7 +1219,7 @@
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
               </svg>
             </div>
-            <h3>PDF-инструкция на 28 страниц</h3>
+            <h3>Пример PDF-инструкции</h3>
             <p>Настольный гайд с примерами «до / после», формулами заголовков, безопасными зонами Reels и правилами контраста на фото.</p>
             <span class="card-tag">PDF для телефона и ПК</span>
           </article>
@@ -1334,7 +1334,7 @@
                 </li>
                 <li>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  PDF-инструкция (28 страниц) с примерами
+                  PDF-инструкция с примерами
                 </li>
                 <li>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -1457,7 +1457,7 @@
           </div>
 
           <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 6px;">
-            Перейти к оплате · <span id="submitBtnPrice">2 900 ₽</span>
+            Демо покупки · <span id="submitBtnPrice">2 900 ₽</span>
           </button>
         </form>
 
@@ -1711,7 +1711,7 @@
         const nameVal = buyerName.value.trim();
         const emailVal = buyerEmail.value.trim();
         modalTitle.textContent = 'Материалы готовы';
-        deliveryRecipientText.textContent = nameVal + ', копия отправлена на ' + emailVal;
+        deliveryRecipientText.textContent = nameVal + ', демо без отправки на ' + emailVal;
         checkoutForm.classList.add('is-hidden');
         deliveryScreen.classList.add('is-active');
       });
