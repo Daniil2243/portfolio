@@ -8,7 +8,10 @@ GH='https://github.com/Daniil2243'
 SRC=GH+'/portfolio/tree/main/'
 items=[s.split('|') for s in Path('tools/portfolio/projects.tsv').read_text().splitlines()]
 assert all(len(i)==13 for i in items)
-colors='c1c8d4 add8cf c4ceee d8c6af c3cdaa b5b9aa dac59b d2c7bd b6c1a9 cdc3e3 b2c3b6 c3c9a7 d2b89a 707773 dfc2bd c7c0f6 c2a598 b9c8ce a1b7b2 bfc2a9'.split()
+colors='c1c8d4 add8cf c4ceee d8c6af c3cdaa b5b9aa dac59b d2c7bd b6c1a9 cdc3e3 b2c3b6 c3c9a7 d2b89a 707773 dfc2bd c7c0f6 c2a598 b9c8ce a1b7b2 bfc2a9 d9e8cd'.split()
+fincore_index=next(i for i, entry in enumerate(items) if entry[0]=='fincore')
+standard_projects=[i for i in range(len(items)) if i!=fincore_index]
+project_order=[fincore_index,*standard_projects]
 external={'bitrix':'https://cd944994-bitrix-uymds.tw1.ru/atelier.php','sever':'https://think-kept-ragwort.tilda.ws/','tish':'https://think-kept-ragwort.tilda.ws/tish-studio'}
 urls=[]
 arrow='<svg class="arrow" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg>'
@@ -42,9 +45,36 @@ def page(path,title,desc,inner,img='autos',theme=''):
 def label(n):return n.split('~')[-1 if en else 0]
 def card(i,feature=False):
  k,n,tags,tech,price,*fields=items[i];h='h3' if feature else 'h2'
- attrs='fetchpriority="high"' if i==0 else ('' if i==1 else 'loading="lazy"')
+ rank=project_order.index(i)
+ attrs='fetchpriority="high"' if rank==0 else ('' if rank==1 else 'loading="lazy"')
  return f'''<a class="card" href="HOME/case-studies/{k}/" data-tags="{tags}" style="--paper:#{colors[i]}"><span class="picture"><img src="ROOT/work/{k}-sm.webp" srcset="ROOT/work/{k}-sm.webp 720w, ROOT/work/{k}.webp 1440w" sizes="(max-width:670px) 80vw, {'40vw' if feature else '30vw'}" width="1440" height="960" {attrs} alt=""></span>
 <div class="row-title"><{h}>{escape(label(n))}</{h}>{arrow}</div><p>{fields[en]}</p></a>'''
+
+def build_fincore(i, tech, category, summary, workflows):
+ repo=GH+'/FinCore'
+ readme=t('README.md','README_EN.md')
+ actions=f'<a class="btn" href="{repo}">{t("Исходный код","Source code")} {arrow}</a><a class="link" href="{repo}/blob/main/{readme}">{t("Документация","Documentation")} {arrow}</a>'
+ has_recording=Path('work/fincore-demo.mp4').exists()
+ desktop_alt=t('Панель счетов и операций','Account and activity dashboard') if has_recording else t('Вход на компьютере','Desktop sign-in')
+ mobile_alt=t('Панель на телефоне','Mobile dashboard') if has_recording else t('Регистрация на телефоне','Mobile registration')
+ screens=''.join(f'<a href="ROOT/work/fincore{suffix}.webp"><img src="ROOT/work/fincore{suffix}.webp" width="{w}" height="{h}" alt="FinCore · {alt}"></a>' for suffix,w,h,alt in [('',1440,960,desktop_alt),('-mobile',390,844,mobile_alt)])
+ video=''
+ if has_recording:
+  actions+=f'<a class="link" href="#demo">{t("Видео работы","Recorded demo")} {arrow}</a>'
+  video=f'''<section id="demo" aria-labelledby="demo-title"><h2 id="demo-title">{t('Запись работы приложения','Application walkthrough')}</h2>
+  <p>{t('Перевод, поиск в истории и виртуальное пополнение через симулятор webhook. Запись сделана в локальной сборке с NestJS, PostgreSQL и Redis.','The recording shows a transfer, transaction search, and a virtual deposit through the webhook simulator. It was captured in a local build with NestJS, PostgreSQL, and Redis.')}</p>
+  <video controls playsinline preload="metadata" width="1440" height="960" style="display:block;width:100%;height:auto" poster="ROOT/work/fincore.webp"><source src="ROOT/work/fincore-demo.mp4" type="video/mp4">{t('Браузер не поддерживает встроенное видео.','Your browser cannot play the embedded video.')}</video>
+  <p><a class="link" href="ROOT/work/fincore-demo.mp4">{t('Открыть видеофайл','Open the video file')} {arrow}</a></p></section>'''
+ rows=[(t('Технологии','Technology'),tech),(t('Сценарии','Workflows'),workflows),
+  (t('Учёт операций','Financial records'),t('Суммы хранятся в целых центах. PostgreSQL блокирует строки счетов в порядке их идентификаторов. Списание, зачисление и проводки сохраняются в одной транзакции. Ключ идемпотентности связывает повтор запроса с исходной операцией.','Amounts use integer cents. PostgreSQL acquires account row locks in account ID order. Debits, credits, and accounting entries commit in the same transaction. An idempotency key ties retries to the original operation.')),
+  (t('Безопасность','Security'),t('Сервер проверяет права доступа к счетам и роли пользователей. Access token хранится в памяти браузера, а refresh token передаётся в HttpOnly cookie. Redis применяется для кеша аналитики и ограничения частоты запросов.','The server checks account access and user roles. The browser keeps the access token in memory and sends the refresh token in an HttpOnly cookie. Redis supports analytics caching and rate limiting.')),
+  (t('Платёжный сценарий','Payment flow'),t('Пользователь создаёт виртуальное пополнение. Симулятор отправляет подписанное webhook-событие. Сервер обрабатывает событие и завершает операцию или фиксирует отказ.','A user creates a virtual deposit. The simulator sends a signed webhook event. The server processes the event and completes the operation or records a decline.')),
+  (t('Запуск и API','Local setup and API'),t('Docker Compose запускает React, NestJS, PostgreSQL и Redis. Swagger доступен в запущенной сборке по пути /api/docs. Все суммы и данные демонстрационные.','Docker Compose starts React, NestJS, PostgreSQL, and Redis. Swagger is available at /api/docs in the running application. All balances and records are for demonstration.'))]
+ details=''.join(f'<div><dt>{key}</dt><dd>{escape(value)}</dd></div>' for key,value in rows)
+ page('case-studies/fincore/','FinCore · '+category+' — '+name,summary,f'''<article class="case"><div class="crumb"><a href="HOME/catalog/">← {t('Все проекты','All projects')}</a><span class="muted">{t('Самостоятельный демопроект','Independent demo project')}</span></div>
+ <div class="intro"><div><span>{category}</span><h1>FinCore</h1></div><div><p>{summary}</p><div class="actions">{actions}</div></div></div>
+ <div class="screens">{screens}</div>{video}<dl id="architecture">{details}</dl>
+ <a class="case-nav" href="HOME/case-studies/autos/">{t('Далее','Next')} · Gran Turismo →</a></article>''','fincore',f'style="--paper:#{colors[i]}"')
 for en in [0,1]:
  t=lambda a,b:b if en else a
  lang=t('ru','en');other=t('en','ru');langpath=t('','en/');otherpath=t('en/','')
@@ -63,16 +93,19 @@ for en in [0,1]:
  <section class="lead"><h1>{t('Сайты и приложения<br><em>для бизнеса.</em>','Websites &amp; apps<br><em>for businesses.</em>')}</h1>
  <div class="bio"><p>{intro}</p><div class="actions"><a class="btn" href="#work">{t('Смотреть проекты','Explore work')} <span aria-hidden="true">↓</span></a><a class="link" href="#contact">{t('Связаться','Get in touch')} {arrow}</a></div></div></section>
  <section id="work"><div class="heading"><h2>{t('Избранные проекты','Selected work')}</h2><a href="HOME/catalog/">{t('Все проекты','All projects')} →</a></div>
- <div class="pairs">{''.join(card(i,True) for i in range(6))}</div><div class="more"><a href="HOME/catalog/" class="btn">{t('Весь каталог','View all projects')} →</a></div></section>
+ <div class="pairs">{''.join(card(i,True) for i in [fincore_index,*standard_projects[:6]])}</div><div class="more"><a href="HOME/catalog/" class="btn">{t('Весь каталог','View all projects')} →</a></div></section>
  <section id="services"><h2>{t('Услуги','Services')}</h2><div>{service}</div></section>''')
  groups=[('all','Все','All'),('web','Веб-сайты','Websites'),('shop','Интернет-магазины','E-commerce'),('apps','Веб-приложения','Web apps'),('wp','WordPress','WordPress'),('bitrix','1С-Битрикс','1C-Bitrix'),('tilda','Tilda','Tilda'),('python','Python и автоматизация','Python & automation'),('ai','AI/ML','AI/ML')]
  filters=''.join(f'<button data-group="{g[0]}" aria-pressed="{str(i==0).lower()}">{g[1+en]}</button>' for i,g in enumerate(groups))
  page('catalog/',t('Каталог проектов','Project directory')+' · '+name,t('Демонстрационные сайты, веб-приложения, CMS и эксперимент по машинному обучению.','Explore working demos, web apps, content management systems and machine learning research.'),f'''
  <div class="catalog"><div class="crumb"><a href="HOME/">← {t('На главную','Home')}</a></div><h1>{t('Все проекты','All projects')}</h1>
  <div class="filters" role="group" aria-label="{t('Категория','Category')}">{filters}<output aria-live="polite"></output></div>
- <div class="pairs">{''.join(card(i) for i in range(len(items)))}</div></div><script src="ROOT/media/catalog.js" defer></script>''')
+ <div class="pairs">{''.join(card(i) for i in project_order)}</div></div><script src="ROOT/media/catalog.js" defer></script>''')
  for i,(k,n,tags,tech,price,*f) in enumerate(items):
   title=label(n);category,task,solution,role=f[en::2]
+  if k=='fincore':
+   build_fincore(i,tech,category,task,solution)
+   continue
   cms='wp' in tags
   source=None
   if k in external:demo=external[k]
@@ -94,7 +127,8 @@ for en in [0,1]:
    quote=t(['','10–20 тыс. ₽','15–35 тыс. ₽','30–65 тыс. ₽','50–110 тыс. ₽'],['','$250–500','$400–850','$800–1,600','$1,200–2,800'])[int(price)]
    rows.append((t('Ориентир по бюджету','Indicative budget'),quote+t(' за похожий объём. Лицензии, хостинг и внешние интеграции оцениваются отдельно.',' for a similar scope. Hosting, licenses and external integrations are quoted separately.')))
   note=t('',' · Russian demo') if k in external else ''
-  adjacent=items[(i+1)%len(items)]
+  position=standard_projects.index(i)
+  adjacent=items[standard_projects[(position+1)%len(standard_projects)]]
   screens=''.join(f'<a href="ROOT/work/{k}{s}.webp"><img src="ROOT/work/{k}{s}.webp" width="{w}" height="{h}" alt="{escape(title)} · {alt}"></a>' for s,w,h,alt in [('',1440,960,t('Экран компьютера','Desktop view')),('-mobile',390,844,t('Мобильный экран','Mobile view'))])
   details=''.join(f'<div><dt>{key}</dt><dd>{escape(value)}</dd></div>' for key,value in rows)
   page('case-studies/'+k+'/',title+' · '+category+' — '+name,task,f'''<article class="case"><div class="crumb"><a href="HOME/catalog/">← {t('Все проекты','All projects')}</a><span class="muted">{kind}{note}</span></div>
