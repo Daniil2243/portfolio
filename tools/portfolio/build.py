@@ -62,7 +62,7 @@ def build_fincore(i, tech, category, summary, workflows):
  if has_recording:
   actions+=f'<a class="link" href="#demo">{t("Видео работы","Recorded demo")} {arrow}</a>'
   video=f'''<section id="demo" aria-labelledby="demo-title"><h2 id="demo-title">{t('Запись работы приложения','Application walkthrough')}</h2>
-  <p>{t('Перевод, поиск в истории и виртуальное пополнение через симулятор webhook. Запись сделана в локальной сборке с NestJS, PostgreSQL и Redis.','The recording shows a transfer, transaction search, and a virtual deposit through the webhook simulator. It was captured in a local build with NestJS, PostgreSQL, and Redis.')}</p>
+  <p>{t('На записи видно, как сделать перевод, найти его в истории, пополнить счёт через симулятор платёжного провайдера и проверить журнал действий. Приложение запущено локально с NestJS, PostgreSQL и Redis.','The recording shows a transfer, transaction search, a deposit through the simulated payment provider, and the audit log. It was captured in a local build with NestJS, PostgreSQL, and Redis.')}</p>
   <video controls playsinline preload="metadata" width="1440" height="960" style="display:block;width:100%;height:auto" poster="ROOT/work/fincore.webp"><source src="ROOT/work/fincore-demo.mp4" type="video/mp4">{t('Браузер не поддерживает встроенное видео.','Your browser cannot play the embedded video.')}</video>
   <p><a class="link" href="ROOT/work/fincore-demo.mp4">{t('Открыть видеофайл','Open the video file')} {arrow}</a></p></section>'''
  rows=[(t('Технологии','Technology'),tech),(t('Сценарии','Workflows'),workflows),
@@ -71,7 +71,7 @@ def build_fincore(i, tech, category, summary, workflows):
   (t('Платёжный сценарий','Payment flow'),t('Пользователь создаёт виртуальное пополнение. Симулятор отправляет подписанное webhook-событие. Сервер обрабатывает событие и завершает операцию или фиксирует отказ.','A user creates a virtual deposit. The simulator sends a signed webhook event. The server processes the event and completes the operation or records a decline.')),
   (t('Запуск и API','Local setup and API'),t('Docker Compose запускает React, NestJS, PostgreSQL и Redis. Swagger доступен в запущенной сборке по пути /api/docs. Все суммы и данные демонстрационные.','Docker Compose starts React, NestJS, PostgreSQL, and Redis. Swagger is available at /api/docs in the running application. All balances and records are for demonstration.'))]
  details=''.join(f'<div><dt>{key}</dt><dd>{escape(value)}</dd></div>' for key,value in rows)
- page('case-studies/fincore/','FinCore · '+category+' — '+name,summary,f'''<article class="case"><div class="crumb"><a href="HOME/catalog/">← {t('Все проекты','All projects')}</a><span class="muted">{t('Самостоятельный демопроект','Independent demo project')}</span></div>
+ page('case-studies/fincore/','FinCore · '+category+' — '+name,summary,f'''<article class="case"><div class="crumb"><a href="HOME/catalog/">← {t('Все проекты','All projects')}</a><span class="muted">{t('Демонстрационный проект','Demo project')}</span></div>
  <div class="intro"><div><span>{category}</span><h1>FinCore</h1></div><div><p>{summary}</p><div class="actions">{actions}</div></div></div>
  <div class="screens">{screens}</div>{video}<dl id="architecture">{details}</dl>
  <a class="case-nav" href="HOME/case-studies/autos/">{t('Далее','Next')} · Gran Turismo →</a></article>''','fincore',f'style="--paper:#{colors[i]}"')
@@ -104,7 +104,7 @@ for en in [0,1]:
  for i,(k,n,tags,tech,price,*f) in enumerate(items):
   title=label(n);category,task,solution,role=f[en::2]
   if k=='fincore':
-   build_fincore(i,tech,category,task,solution)
+   build_fincore(i,tech,task,solution,role)
    continue
   cms='wp' in tags
   source=None
