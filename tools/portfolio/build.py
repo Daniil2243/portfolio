@@ -8,10 +8,11 @@ GH='https://github.com/Daniil2243'
 SRC=GH+'/portfolio/tree/main/'
 items=[s.split('|') for s in Path('tools/portfolio/projects.tsv').read_text().splitlines()]
 assert all(len(i)==13 for i in items)
-colors='c1c8d4 add8cf c4ceee d8c6af c3cdaa b5b9aa dac59b d2c7bd b6c1a9 cdc3e3 b2c3b6 c3c9a7 d2b89a 707773 dfc2bd c7c0f6 c2a598 b9c8ce a1b7b2 bfc2a9 d9e8cd'.split()
+colors='c1c8d4 add8cf c4ceee d8c6af c3cdaa b5b9aa dac59b d2c7bd b6c1a9 cdc3e3 b2c3b6 c3c9a7 d2b89a 707773 dfc2bd c7c0f6 c2a598 b9c8ce a1b7b2 bfc2a9 d9e8cd cbc8ed'.split()
 fincore_index=next(i for i, entry in enumerate(items) if entry[0]=='fincore')
-standard_projects=[i for i in range(len(items)) if i!=fincore_index]
-project_order=[fincore_index,*standard_projects]
+astra_index=next(i for i, entry in enumerate(items) if entry[0]=='astra-glass')
+standard_projects=[i for i in range(len(items)) if i not in (fincore_index,astra_index)]
+project_order=[fincore_index,astra_index,*standard_projects]
 external={'bitrix':'https://cd944994-bitrix-uymds.tw1.ru/atelier.php','sever':'https://think-kept-ragwort.tilda.ws/','tish':'https://think-kept-ragwort.tilda.ws/tish-studio'}
 urls=[]
 arrow='<svg class="arrow" aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 19 19 5M5 5h14v14"/></svg>'
@@ -49,6 +50,40 @@ def card(i,feature=False):
  attrs='fetchpriority="high"' if rank==0 else ('' if rank==1 else 'loading="lazy"')
  return f'''<a class="card" href="HOME/case-studies/{k}/" data-tags="{tags}" style="--paper:#{colors[i]}"><span class="picture"><img src="ROOT/work/{k}-sm.webp" srcset="ROOT/work/{k}-sm.webp 720w, ROOT/work/{k}.webp 1440w" sizes="(max-width:670px) 80vw, {'40vw' if feature else '30vw'}" width="1440" height="960" {attrs} alt=""></span>
 <div class="row-title"><{h}>{escape(label(n))}</{h}>{arrow}</div><p>{fields[en]}</p></a>'''
+
+def build_astra(i, tech, category, summary, solution, role):
+ titles=[t('Концепция Astra Glass','Astra Glass concept'),
+  t('Три темы оформления','Three visual themes'),
+  t('Работающие сборки','Working builds'),
+  t('Замеры производительности','Performance measurements'),
+  t('Три идеи для рекламы','Three advertising concepts')]
+ figures=[]
+ selectors=[]
+ for number,title in enumerate(titles,1):
+  src=f'ROOT/work/astra-glass/astra-ru-{number:02}.png'
+  priority='fetchpriority="high"' if number==1 else 'loading="lazy"'
+  figures.append(f'''<figure data-astra-slide>
+   <a href="{src}"><img src="{src}" width="1920" height="1080" {priority} alt="{title}"></a>
+   <figcaption>{number} / {len(titles)} · {title}</figcaption>
+  </figure>''')
+  selectors.append(f'<button type="button" data-astra-select="{number-1}" aria-label="{title}">{number}</button>')
+ rows=[(t('Реализация','Implementation'),solution),(t('Моя работа','My contribution'),role),(t('Технологии','Technology'),tech)]
+ details=''.join(f'<div><dt>{key}</dt><dd>{escape(value)}</dd></div>' for key,value in rows)
+ note=t('Нажмите на слайд, чтобы открыть его в полном размере.','The slides are in Russian. Select an image to open it at full size.')
+ page('case-studies/astra-glass/','Astra Glass · '+category+' — '+name,summary,f'''<article class="case"><div class="crumb"><a href="HOME/catalog/">← {t('Все проекты','All projects')}</a><span class="muted">0.5 Preview</span></div>
+ <div class="intro"><div><span>{category}</span><h1>Astra Glass</h1></div><div><p>{summary}</p><div class="actions"><a class="btn" href="#slides">{t('Смотреть презентацию','View presentation')} ↓</a></div></div></div>
+ <section id="slides" class="astra-slides" aria-labelledby="astra-slides-title" data-astra-deck>
+  <h2 id="astra-slides-title">{t('Презентация','Presentation')}</h2>
+  <p class="muted">{note}</p>
+  <div aria-live="polite">{''.join(figures)}</div>
+  <div class="astra-controls" data-astra-controls hidden>
+   <button type="button" data-astra-step="-1" aria-label="{t('Предыдущий слайд','Previous slide')}">←</button>
+   <div role="group" aria-label="{t('Выбрать слайд','Select slide')}">{''.join(selectors)}</div>
+   <button type="button" data-astra-step="1" aria-label="{t('Следующий слайд','Next slide')}">→</button>
+  </div>
+ </section>
+ <dl>{details}</dl>
+ <a class="case-nav" href="HOME/case-studies/autos/">{t('Далее','Next')} · Gran Turismo →</a></article><script src="ROOT/media/astra-slides.js" defer></script>''','astra-glass',f'style="--paper:#{colors[i]}"')
 
 def build_fincore(i, tech, category, summary, workflows):
  repo=GH+'/FinCore'
@@ -93,9 +128,9 @@ for en in [0,1]:
  <section class="lead"><h1>{t('Сайты и приложения<br><em>для бизнеса.</em>','Websites &amp; apps<br><em>for businesses.</em>')}</h1>
  <div class="bio"><p>{intro}</p><div class="actions"><a class="btn" href="#work">{t('Смотреть проекты','Explore work')} <span aria-hidden="true">↓</span></a><a class="link" href="#contact">{t('Связаться','Get in touch')} {arrow}</a></div></div></section>
  <section id="work"><div class="heading"><h2>{t('Избранные проекты','Selected work')}</h2><a href="HOME/catalog/">{t('Все проекты','All projects')} →</a></div>
- <div class="pairs">{''.join(card(i,True) for i in [fincore_index,*standard_projects[:6]])}</div><div class="more"><a href="HOME/catalog/" class="btn">{t('Весь каталог','View all projects')} →</a></div></section>
+ <div class="pairs">{''.join(card(i,True) for i in project_order[:8])}</div><div class="more"><a href="HOME/catalog/" class="btn">{t('Весь каталог','View all projects')} →</a></div></section>
  <section id="services"><h2>{t('Услуги','Services')}</h2><div>{service}</div></section>''')
- groups=[('all','Все','All'),('web','Веб-сайты','Websites'),('shop','Интернет-магазины','E-commerce'),('apps','Веб-приложения','Web apps'),('wp','WordPress','WordPress'),('bitrix','1С-Битрикс','1C-Bitrix'),('tilda','Tilda','Tilda'),('python','Python и автоматизация','Python & automation'),('ai','AI/ML','AI/ML')]
+ groups=[('all','Все','All'),('web','Веб-сайты','Websites'),('shop','Интернет-магазины','E-commerce'),('apps','Веб-приложения','Web apps'),('desktop','Приложения для ПК','Desktop apps'),('wp','WordPress','WordPress'),('bitrix','1С-Битрикс','1C-Bitrix'),('tilda','Tilda','Tilda'),('python','Python и автоматизация','Python & automation'),('ai','AI/ML','AI/ML')]
  filters=''.join(f'<button data-group="{g[0]}" aria-pressed="{str(i==0).lower()}">{g[1+en]}</button>' for i,g in enumerate(groups))
  page('catalog/',t('Каталог проектов','Project directory')+' · '+name,t('Демонстрационные сайты, веб-приложения, CMS и эксперимент по машинному обучению.','Explore working demos, web apps, content management systems and machine learning research.'),f'''
  <div class="catalog"><div class="crumb"><a href="HOME/">← {t('На главную','Home')}</a></div><h1>{t('Все проекты','All projects')}</h1>
@@ -105,6 +140,9 @@ for en in [0,1]:
   title=label(n);category,task,solution,role=f[en::2]
   if k=='fincore':
    build_fincore(i,tech,task,solution,role)
+   continue
+  if k=='astra-glass':
+   build_astra(i,tech,category,task,solution,role)
    continue
   cms='wp' in tags
   source=None
